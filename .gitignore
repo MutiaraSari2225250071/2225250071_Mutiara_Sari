@@ -1,0 +1,6 @@
+# File rahasia (API key). JANGAN di-commit.
+.env
+.env.*
+!.env.example
+# Folder pengaturan lokal Vercel CLI
+.vercel
