@@ -2193,7 +2193,7 @@ function aiKirim(jenis, pertanyaan, riwayat, selesai, umum){
     riwayat:(riwayat||[]).slice(-4).map(function(p){ return {peran:p.dari==='siswa'?'user':'assistant', isi:p.teks}; }),
     rahasia: (s && jenis==='petunjuk') ? [s.f[s.f.length-1].jawab] : [] };
   var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
-  var waktu = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 45000);   // model cadangan bisa butuh waktu lebih lama
+  var waktu = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 55000);   // model cadangan bisa butuh waktu lebih lama
   fetch(AI_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined})
     .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }, function(){ return {ok:false, j:{}}; }); })
     .then(function(x){ clearTimeout(waktu); selesai(x.ok && x.j.jawab ? {teks:x.j.jawab} : {galat:(x.j && x.j.galat) || 'Pinta belum bisa menjawab. Coba lagi.'}); })

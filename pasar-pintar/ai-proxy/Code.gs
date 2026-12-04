@@ -115,7 +115,7 @@ function doPost(e) {
 function tanyaGemini(kunci, model, payload) {
   var setelan = { maxOutputTokens: 300, temperature: 0.4 };
   if (/2\.5-flash/.test(model)) setelan.thinkingConfig = { thinkingBudget: 0 };        // jawab langsung, hemat token
-  else if (/gemini-[3-9]/.test(model)) { setelan.maxOutputTokens = 1500; setelan.thinkingConfig = { thinkingLevel: 'low' }; }
+  else if (/gemini-[3-9]/.test(model)) { setelan.maxOutputTokens = 1500; setelan.thinkingConfig = { thinkingLevel: 'minimal' }; }   // berpikir seminimal mungkin agar cepat
   var h = kirimGemini(kunci, model, payload, setelan);
   if (h.kode === 400 && setelan.thinkingConfig && /thinking/i.test(h.isi)) {
     delete setelan.thinkingConfig; setelan.maxOutputTokens = 1500;

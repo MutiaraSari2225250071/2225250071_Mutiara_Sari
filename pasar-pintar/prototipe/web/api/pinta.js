@@ -126,7 +126,7 @@ module.exports = async function handler(req, res) {
 async function tanyaGemini(kunci, model, payload) {
   const setelan = { maxOutputTokens: 300, temperature: 0.4 };
   if (/2\.5-flash/.test(model)) setelan.thinkingConfig = { thinkingBudget: 0 };
-  else if (/gemini-[3-9]/.test(model)) { setelan.maxOutputTokens = 1500; setelan.thinkingConfig = { thinkingLevel: 'low' }; }
+  else if (/gemini-[3-9]/.test(model)) { setelan.maxOutputTokens = 1500; setelan.thinkingConfig = { thinkingLevel: 'minimal' }; }   // berpikir seminimal mungkin agar cepat
   let h = await kirimGemini(kunci, model, payload, setelan);
   if (h.kode === 400 && setelan.thinkingConfig && /thinking/i.test(h.isi)) {   // model menolak pengaturan "berpikir"
     delete setelan.thinkingConfig; setelan.maxOutputTokens = 1500;
@@ -134,13 +134,20 @@ async function tanyaGemini(kunci, model, payload) {
   }
   return h;
 }
+/* Satu model diberi waktu 16 detik. Jika lebih lama, dianggap sibuk (504) agar model cadangan dicoba. */
 async function kirimGemini(kunci, model, payload, setelan) {
-  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': kunci },
-    body: JSON.stringify({ ...payload, generationConfig: setelan }),
-    signal: AbortSignal.timeout(20000)
-  });
+  let r;
+  try {
+    r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': kunci },
+      body: JSON.stringify({ ...payload, generationConfig: setelan }),
+      signal: AbortSignal.timeout(16000)
+    });
+  } catch (e) {
+    if (e && (e.name === 'TimeoutError' || e.name === 'AbortError')) return { kode: 504, isi: 'waktu habis', teks: '' };
+    throw e;
+  }
   const h = { kode: r.status, isi: await r.text(), teks: '' };
   if (h.kode === 200) {
     const kandidat = (JSON.parse(h.isi).candidates || [])[0] || {};
