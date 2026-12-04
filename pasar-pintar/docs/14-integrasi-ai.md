@@ -76,6 +76,45 @@ Kirim **Web app URL** (bukan API key) ke pengembang/Claude. Alamat itu diisikan 
 ### Jika `Code.gs` diubah
 Klik **Deploy** → **Manage deployments** → ikon pensil → Version: **New version** → **Deploy**. Dengan cara ini alamat Web App tetap sama.
 
+## 4b. Hosting di Vercel (aplikasi + perantara AI dalam satu alamat)
+
+Di Vercel, aplikasi dan perantara AI berada di alamat yang sama: aplikasi di `https://<nama>.vercel.app/` dan perantara di `https://<nama>.vercel.app/api/pinta` (file `prototipe/web/api/pinta.js`). Kelebihannya dibanding Apps Script: perantara hanya menerima permintaan dari aplikasi sendiri, batas permintaan dihitung per siswa (per alamat IP), dan biasanya lebih cepat.
+
+Aplikasi memilih perantara secara otomatis:
+
+| Aplikasi dibuka dari | Perantara yang dipakai |
+|---|---|
+| Vercel (atau domain sendiri) | `api/pinta` di Vercel |
+| GitHub Pages / file lokal | Google Apps Script (`ai-proxy/Code.gs`) |
+
+### Langkah pemasangan
+1. Buka **vercel.com** → **Sign Up / Log In** → pilih **Continue with GitHub** (akun GitHub pemilik repositori).
+2. Klik **Add New…** → **Project**. Di daftar **Import Git Repository**, pilih repositori `2225250071_Mutiara_Sari` → **Import**. Jika repositori tidak muncul, klik **Adjust GitHub App Permissions** dan izinkan Vercel membaca repositori ini.
+3. Di halaman **Configure Project**:
+   - **Project Name**: `pasar-pintar` (menjadi alamat `pasar-pintar.vercel.app` jika belum dipakai orang lain).
+   - **Framework Preset**: `Other`.
+   - **Root Directory**: klik **Edit** → pilih folder `pasar-pintar/prototipe/web` → **Continue**.
+   - Build and Output Settings: biarkan kosong (tidak ada proses build).
+   - **Environment Variables**: Key `GEMINI_API_KEY`, Value: tempel API key Gemini (boleh sama dengan yang dipakai di Apps Script) → **Add**.
+4. Klik **Deploy** dan tunggu sampai selesai (± 1 menit).
+5. Buka `https://<alamat-vercel>/api/pinta`. Harus muncul `"status":"ok"` dan `"pesan":"Pinta AI siap memakai Google Gemini (Vercel)"`.
+6. Buka `https://<alamat-vercel>/` untuk memakai aplikasinya. Tombol **Tanya Pinta** ada di kanan bawah.
+
+Setiap kali ada `git push` ke `master`, Vercel memperbarui aplikasi secara otomatis.
+
+### Jika API key diganti
+Vercel → Project → **Settings** → **Environment Variables** → ubah `GEMINI_API_KEY` → lalu **Deployments** → titik tiga pada deployment teratas → **Redeploy**. Perubahan variabel baru berlaku setelah redeploy.
+
+### Variabel Vercel
+
+| Nama | Bawaan | Fungsi |
+|---|---|---|
+| `GEMINI_API_KEY` | (wajib) | API key Gemini |
+| `MODEL` | (kosong = otomatis) | Nama model Gemini tertentu |
+| `ALLOWED_ORIGINS` | (kosong) | Alamat lain yang boleh memakai perantara, misalnya `https://mutiarasari2225250071.github.io` jika GitHub Pages juga ingin memakai perantara Vercel |
+
+Catatan: paket gratis Vercel (Hobby) ditujukan untuk pemakaian pribadi/non-komersial, sesuai untuk penelitian skripsi. Aturan AI di `api/pinta.js` sama dengan `ai-proxy/Code.gs`; jika aturan diubah, ubah keduanya.
+
 ## 5. Script Properties
 
 | Nama | Bawaan | Fungsi |

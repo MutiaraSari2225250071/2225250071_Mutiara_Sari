@@ -38,4 +38,16 @@ foreach ($u in @(@('uji-aplikasi.js', 'aplikasi', 'Seluruh aplikasi'), @('uji-ai
   $hasil | Select-Object -Skip 1 | Where-Object { $_ -match 'GAGAL' } | ForEach-Object { Write-Output "    $_" }
   if ($hasil[0] -notmatch 'SEMUA LULUS') { $semuaLulus = $false }
 }
+# Perantara Vercel (web/api/pinta.js) diuji tanpa Node: modul dijalankan di Edge dengan Gemini tiruan
+$h = "<!doctype html><html><head><meta charset='utf-8'></head><body><script>var module={exports:{}};var process={env:{}};</script><script>" +
+  [IO.File]::ReadAllText("$akar\web\api\pinta.js", $enc) + "</script><script>" + [IO.File]::ReadAllText("$PSScriptRoot\uji-vercel.js", $enc) + "</script></body></html>"
+New-Item -ItemType Directory -Force "$kerja\vercel" | Out-Null
+[IO.File]::WriteAllText("$kerja\vercel\index.html", $h, $enc)
+Remove-Item "$kerja\profil-vercel" -Recurse -Force -ErrorAction SilentlyContinue
+Start-Process -FilePath $edge -ArgumentList '--headless=new', '--disable-gpu', '--no-first-run', "--user-data-dir=$kerja\profil-vercel", '--virtual-time-budget=20000', '--dump-dom', ("file:///" + ("$kerja\vercel\index.html" -replace '\\', '/')) -RedirectStandardOutput "$kerja\vercel.html" -RedirectStandardError "$kerja\vercel.err" -Wait -NoNewWindow
+$m = [regex]::Match([IO.File]::ReadAllText("$kerja\vercel.html", $enc), '(?s)<pre id="hasil-uji"[^>]*>(.*?)</pre>')
+$hasil = if ($m.Success) { [Net.WebUtility]::HtmlDecode($m.Groups[1].Value) -split "`n" } else { @('HASIL: TIDAK ADA HASIL (uji tidak selesai)') }
+Write-Output ("=== Perantara AI Vercel: " + $hasil[0] + " (" + ($hasil.Count - 1) + " baris)")
+$hasil | Select-Object -Skip 1 | Where-Object { $_ -match 'GAGAL' } | ForEach-Object { Write-Output "    $_" }
+if ($hasil[0] -notmatch 'SEMUA LULUS') { $semuaLulus = $false }
 if (-not $semuaLulus) { exit 1 }

@@ -391,9 +391,12 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!impor
 var app = document.getElementById('app');
 var kp = document.getElementById('keypad');
 
-/* Alamat perantara AI (Google Apps Script Web App, lihat folder ai-proxy/ dan docs/14).
-   Kosong = fitur AI disembunyikan. API key TIDAK PERNAH ditaruh di aplikasi. */
-var AI_URL = 'https://script.google.com/macros/s/AKfycbzc9vtRDFyeCRdrSSffoB7bnQUQ4SD-N5aHoZ4fbLAFYxpx5ijvM9cwtuHKPQCmZh4qKw/exec';
+/* Alamat perantara AI (lihat docs/14). API key TIDAK PERNAH ditaruh di aplikasi.
+   - Dibuka dari Vercel (atau domain sendiri): perantara di domain yang sama, api/pinta (web/api/pinta.js).
+   - Dibuka dari GitHub Pages atau file lokal: perantara Google Apps Script (ai-proxy/Code.gs).
+   Kosong = fitur AI disembunyikan. */
+var AI_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzc9vtRDFyeCRdrSSffoB7bnQUQ4SD-N5aHoZ4fbLAFYxpx5ijvM9cwtuHKPQCmZh4qKw/exec';
+var AI_URL = (/^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? 'api/pinta' : AI_APPS_SCRIPT;
 
 /* ================= Matematika (data umum → JavaScript) ================= */
 function grp(s){ return String(s).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
@@ -2190,7 +2193,7 @@ function aiKirim(jenis, pertanyaan, riwayat, selesai, umum){
     riwayat:(riwayat||[]).slice(-4).map(function(p){ return {peran:p.dari==='siswa'?'user':'assistant', isi:p.teks}; }),
     rahasia: (s && jenis==='petunjuk') ? [s.f[s.f.length-1].jawab] : [] };
   var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
-  var waktu = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 25000);
+  var waktu = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 45000);   // model cadangan bisa butuh waktu lebih lama
   fetch(AI_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined})
     .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }, function(){ return {ok:false, j:{}}; }); })
     .then(function(x){ clearTimeout(waktu); selesai(x.ok && x.j.jawab ? {teks:x.j.jawab} : {galat:(x.j && x.j.galat) || 'Pinta belum bisa menjawab. Coba lagi.'}); })
