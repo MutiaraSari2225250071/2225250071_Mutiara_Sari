@@ -32,7 +32,7 @@ function Invoke-Uji($berkas, $nama) {
 }
 
 $semuaLulus = $true
-foreach ($u in @(@('uji-aplikasi.js', 'aplikasi', 'Seluruh aplikasi'), @('uji-ai-latihan.js', 'ai-latihan', 'Pinta AI di soal latihan'), @('uji-ai-beranda.js', 'ai-beranda', 'Pinta AI di beranda'))) {
+foreach ($u in @(@('uji-aplikasi.js', 'aplikasi', 'Seluruh aplikasi'), @('uji-ai-latihan.js', 'ai-latihan', 'Pinta AI di soal latihan'), @('uji-ai-beranda.js', 'ai-beranda', 'Pinta AI di beranda'), @('uji-keluar.js', 'keluar', 'Keluar / ganti nama'))) {
   $hasil = Invoke-Uji $u[0] $u[1]
   Write-Output ("=== " + $u[2] + ": " + $hasil[0] + " (" + ($hasil.Count - 1) + " baris)")
   $hasil | Select-Object -Skip 1 | Where-Object { $_ -match 'GAGAL' } | ForEach-Object { Write-Output "    $_" }

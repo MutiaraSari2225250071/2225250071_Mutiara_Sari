@@ -145,6 +145,9 @@ body.ada-fab .wrap{padding-bottom:190px}
 .btn.primary{background:var(--primary);color:var(--primary-ink)}
 .btn.secondary{background:var(--surface-2);color:var(--text)}
 .btn.ghost{background:transparent;color:var(--primary);min-height:48px}
+.btn.bahaya{background:var(--rugi-soft);color:var(--rugi)}
+.pilih-keluar{display:flex;flex-direction:column;gap:8px}
+.pilih-keluar p{margin:6px 0 0}
 .row{display:flex;gap:10px}
 .row > *{flex:1;min-width:0}
 
@@ -447,6 +450,7 @@ var I = {
   search:'<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
   suara:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
   bisu:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+  keluar:'<svg class="ic" viewBox="0 0 24 24"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="M10 12h10M16 8l4 4-4 4"/></svg>',
   tag:'<svg class="ic" viewBox="0 0 16 16"><path d="M1.5 8.5V2.5a1 1 0 0 1 1-1h6l6 6-6.5 6.5z"/><circle cx="5" cy="5" r="1"/></svg>',
   cut:'<svg class="ic" viewBox="0 0 16 16"><circle cx="4" cy="4" r="2"/><circle cx="4" cy="12" r="2"/><path d="M5.6 5.2L14 12M5.6 10.8L14 4"/></svg>',
   pay:'<svg class="ic" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M1.5 6.5h13"/></svg>',
@@ -1376,6 +1380,11 @@ function pasangUI(){
   return '<p class="note"><b>Pasang di HP:</b> buka menu ⋮ di Chrome, lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</p>';
 }
 function rOnboard(){
+  if(S.namaLama) return header('Ganti nama','Progresmu tetap tersimpan')+wrap(
+    '<section class="card">'+maskot('senang','besar')+'<h2>Mau dipanggil siapa sekarang?</h2>'+
+    '<label class="eyebrow" for="nama">Nama panggilan baru</label>'+
+    '<input id="nama" class="input" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="'+esc(S.namaLama)+'"></section>'
+  )+actionbar(btn('Batal','gantiNamaBatal',{cls:'secondary'})+btn('Simpan','mulaiNama'));
   return header('Pasar Pintar','Belajar Aritmetika Sosial')+wrap(
     '<section class="card">'+maskot('hore','besar loncat')+'<h2>Halo! Aku Pinta, teman belanjamu.</h2><p>Siapa nama panggilanmu?</p>'+
     '<p class="muted">Nama ini hanya tersimpan di HP ini.</p>'+
@@ -1401,7 +1410,8 @@ function rBeranda(){
     '<span class="small">'+selesai+' dari '+URUTAN.length+' modul selesai</span>'+
     (k ? btn(label,'bukaModul',{arg:k}) : btn('Lihat modul','go',{arg:'belajar'}))+'</section>';
   var tombolMusik = Suara.ada ? '<button class="icon-btn kanan" data-act="musikToggle" aria-pressed="'+(S.musik?'true':'false')+'" aria-label="'+(S.musik?'Matikan musik':'Nyalakan musik')+'">'+(S.musik?I.suara:I.bisu)+'</button>' : '';
-  return header('Halo, '+esc(S.nama)+'!', selesai+' dari '+URUTAN.length+' modul selesai', null, tombolMusik)+wrap(
+  var tombolKeluar = '<button class="icon-btn" data-act="keluarTanya" aria-haspopup="dialog" aria-label="Keluar atau ganti nama">'+I.keluar+'</button>';
+  return header('Halo, '+esc(S.nama)+'!', selesai+' dari '+URUTAN.length+' modul selesai', null, tombolMusik+tombolKeluar)+wrap(
     hero+
     '<div class="grid2">'+
       '<button class="tile warna" style="--h:265" data-act="go" data-arg="literasi">'+ILUS.lup+'<strong>Tantangan Literasi</strong><span>'+Object.keys(S.stats.litDone).length+' dari '+LIT.length+' tantangan selesai</span></button>'+
@@ -1728,6 +1738,7 @@ function rRapor(){
       var r = st.modul[k]; return '<div class="rapor-mod"><span><b>'+k+'</b> '+MODUL[k].judul+'</span><span class="num muted">'+(r? r.benar+'/'+r.total : 'belum')+'</span></div>'; }).join('')+'</section>'+
     '<section class="card"><span class="eyebrow">Perlu diperhatikan</span>'+
       (mkList.length ? '<ul style="margin:0;padding-left:20px">'+mkList.map(function(k){return '<li>'+MK_TEKS[k]+' ('+st.mk[k]+'×)</li>';}).join('')+'</ul>' : '<p class="muted">Belum ada kesalahan yang berulang.</p>')+'</section>'+
+    '<section class="card"><span class="eyebrow">Akun</span><p>Masuk sebagai <b>'+esc(S.nama)+'</b></p>'+btn('Keluar atau ganti nama','keluarTanya',{cls:'secondary'})+'</section>'+
     '<section class="card"><span class="eyebrow">Pengaturan</span>'+
       (Suara.ada ? saklarRow('lbl-musik','Musik latar',S.musik,'musikToggle')+
         '<label class="vol-row" for="vol-musik"><span class="small muted">Volume musik</span><input type="range" id="vol-musik" min="0" max="100" step="5" value="'+store.get('volMusik',70)+'"></label>'+
@@ -1742,8 +1753,14 @@ function rRapor(){
 
 /* ================= Aksi ================= */
 var ACT = {
-  go:function(a){ if(S.aiU) S.aiU.buka=false; go(a); },
-  mulaiNama:function(){ var el=document.getElementById('nama'); var v=(el?el.value:'').trim().slice(0,20); S.nama=v||'Kawan'; store.set('nama',S.nama); },
+  go:function(a){ if(S.aiU) S.aiU.buka=false; S.keluarBuka=false; go(a); },
+  mulaiNama:function(){ var el=document.getElementById('nama'); var v=(el?el.value:'').trim().slice(0,20); S.nama=v||S.namaLama||'Kawan'; S.namaLama=null; store.set('nama',S.nama); },
+  /* Keluar: ganti nama (progres tetap) atau siswa baru (progres di HP ini dihapus) */
+  keluarTanya:function(){ S.keluarBuka=true; S.active=null; },
+  keluarBatal:function(){ S.keluarBuka=false; },
+  keluarGantiNama:function(){ S.keluarBuka=false; S.namaLama=S.nama; S.nama=null; },
+  gantiNamaBatal:function(){ S.nama=S.namaLama; S.namaLama=null; },
+  keluarBaru:function(){ S.keluarBuka=false; ACT.resetYa(); S.aiU=null; S.namaLama=null; S.nama=null; try{ localStorage.removeItem('pp_nama'); }catch(e){} go('beranda'); window.scrollTo(0,0); },
   lewatiNama:function(){ S.nama='Kawan'; store.set('nama',S.nama); },
   focus:function(a){ S.active=a; S.scrollTo=true; },
   key:function(a){
@@ -2231,6 +2248,18 @@ function lembarAI(ai, umum){
       '<p class="small muted">Pertanyaanmu dikirim ke layanan AI (Google Gemini) tanpa nama atau kode siswa.</p>'+
     '</section>';
 }
+function lembarKeluar(){
+  return '<div class="lembar-latar" data-act="keluarBatal"></div>'+
+    '<section class="lembar" role="dialog" aria-label="Keluar">'+
+      '<div class="lembar-kepala">'+maskot('mikir','mini')+'<div><b>Keluar dari '+esc(S.nama)+'?</b></div>'+
+        '<button class="icon-btn" data-act="keluarBatal" aria-label="Tutup">'+I.back.replace('M15 5l-7 7 7 7','M6 6l12 12M18 6L6 18')+'</button></div>'+
+      '<div class="pilih-keluar">'+
+        '<p><b>Ganti nama</b><br><span class="small muted">Progres belajarmu tetap tersimpan.</span></p>'+btn('Ganti nama','keluarGantiNama')+
+        '<p><b>Siswa lain mau memakai HP ini</b><br><span class="small muted">Semua progres di HP ini akan dihapus dan tidak bisa dikembalikan. Jika sedang penelitian, minta guru mengekspor data dulu.</span></p>'+btn('Keluar dan hapus progres','keluarBaru',{cls:'secondary bahaya'})+
+      '</div>'+
+      btn('Batal','keluarBatal',{cls:'ghost'})+
+    '</section>';
+}
 function aiJelasCard(m){
   if(!aiTersedia() || m.ok!==false) return '';
   var j = m.aiJelas, isi;
@@ -2275,6 +2304,7 @@ function render(){
   else if(S.route==='pasar') html = rPasar();
   else if(S.route==='rapor') html = rRapor();
   else html = rBeranda();
+  if(S.keluarBuka && S.nama!==null) html += lembarKeluar();
   app.innerHTML = html;
   document.body.classList.toggle('no-anim', !S.anim);
   document.body.classList.toggle('ada-fab', !!app.querySelector('.fab'));
