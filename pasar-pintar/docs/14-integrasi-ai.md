@@ -102,6 +102,10 @@ Aplikasi memilih perantara secara otomatis:
 
 Setiap kali ada `git push` ke `master`, Vercel memperbarui aplikasi secara otomatis.
 
+**Alamat yang sudah aktif:** https://2225250071mutiarasari-pasar-pintar.vercel.app/ (perantara: `/api/pinta`). Uji dengan Gemini sungguhan (4 Desember 2026): petunjuk saat bingung, menolak memberi jawaban langsung, menjelaskan kesalahan operasi, menolak topik lain, menjelaskan materi umum; permintaan dari situs lain ditolak (403). Temuan: model terbaru bisa lambat (>16 detik) atau kuota gratisnya habis (429), sehingga perantara otomatis memakai model cadangan; waktu jawab setelah perbaikan 2–3 detik.
+
+**Kesalahan yang pernah terjadi:** Root Directory terisi `pasar-pintar` sehingga halaman utama 404 dan `/api/pinta` tidak aktif. Pastikan Root Directory = `pasar-pintar/prototipe/web`.
+
 ### Jika API key diganti
 Vercel → Project → **Settings** → **Environment Variables** → ubah `GEMINI_API_KEY` → lalu **Deployments** → titik tiga pada deployment teratas → **Redeploy**. Perubahan variabel baru berlaku setelah redeploy.
 
