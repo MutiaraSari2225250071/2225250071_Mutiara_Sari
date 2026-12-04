@@ -1843,7 +1843,7 @@ var ACT = {
   zoom:function(){ S.zoom=!S.zoom; },
 
   /* ----- Tantangan Literasi ----- */
-  bukaLit:function(id){ if(S.lit.id!==id) S.lit=newLit(id); S.litOpen=true; clearFields(); if(S.route!=='literasi') go('literasi'); window.scrollTo(0,0); },
+  bukaLit:function(id){ if(S.aiU) S.aiU.buka=false; if(S.lit.id!==id) S.lit=newLit(id); S.litOpen=true; clearFields(); if(S.route!=='literasi') go('literasi'); window.scrollTo(0,0); },
   tutupLit:function(){ S.litOpen=false; S.active=null; S.zoom=false; },
   info:function(a){ var L=S.lit; L.info[a]=!L.info[a]; L.fb=null; },
   litCek1:function(){
@@ -1905,7 +1905,7 @@ var ACT = {
   litUlang:function(){ S.lit=newLit(S.lit.id); clearFields(); window.scrollTo(0,0); },
 
   /* ----- Pasar Pintar ----- */
-  bukaMisi:function(id){ if(S.pasar.id!==id || S.pasar.step==='hasil') S.pasar=newPasar(id); S.pasarOpen=true; clearFields(); if(S.route!=='pasar') go('pasar'); window.scrollTo(0,0); },
+  bukaMisi:function(id){ if(S.aiU) S.aiU.buka=false; if(S.pasar.id!==id || S.pasar.step==='hasil') S.pasar=newPasar(id); S.pasarOpen=true; clearFields(); if(S.route!=='pasar') go('pasar'); window.scrollTo(0,0); },
   tutupMisi:function(){ S.pasarOpen=false; S.active=null; },
   barang:function(a){ var k=S.pasar.keranjang, i=k.indexOf(a); if(i>-1) k.splice(i,1); else k.push(a); S.pasar.fb=null; },
   keKasir:function(){ var P=S.pasar; P.step='kasir'; P.fb=null; P.over=false; clearFields(); S.active='f_'+P.keranjang[0]; S.scrollTo=true; window.scrollTo(0,0); },
@@ -2208,8 +2208,12 @@ function tanyaAI(q){
   }, umum);
 }
 /* Tombol Tanya Pinta selalu ada di kanan bawah, di atas menu navigasi */
+/* Saat mengerjakan Tantangan Literasi atau misi Pasar Pintar, Pinta tidak tersedia agar hasilnya murni kemampuan siswa */
+function sedangDinilai(){
+  return (S.route==='literasi' && S.litOpen && !!litById(S.lit.id)) || (S.route==='pasar' && S.pasarOpen && !!misiById(S.pasar.id));
+}
 function fabAI(){
-  if(!aiTersedia() || S.nama===null || S.keluarBuka) return '';
+  if(!aiTersedia() || S.nama===null || S.keluarBuka || sedangDinilai()) return '';
   var ai = aiSekarang();
   if(ai.buka) return lembarAI(ai, ai===S.aiU);
   var label = ai===S.ai ? 'Tanya Pinta tentang soal ini' : 'Tanya Pinta tentang materi';

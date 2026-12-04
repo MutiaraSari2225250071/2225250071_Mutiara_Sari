@@ -17,7 +17,20 @@
       (r.right <= window.innerWidth + 1 && r.right > window.innerWidth - 40 && r.bottom <= rn.top) ? L('Posisi kanan bawah, tepat di atas menu navigasi (jarak '+Math.round(rn.top - r.bottom)+'px)') : F('posisi FAB: kanan '+r.right+' bawah '+r.bottom+' nav '+rn.top);
       !q('.tile-ai') ? L('Kartu AI lama di beranda sudah tidak ada (tidak dobel)') : F('kartu AI masih ada');
       for (var rt of ['belajar','pasar','rapor','literasi']) { location.hash = rt; await wait(150); if(!q('.fab') || !q('.bnav')) F('tombol AI/navigasi tidak ada di layar '+rt); else if(q('.fab').getBoundingClientRect().bottom > q('.bnav').getBoundingClientRect().top) F('tombol AI menutupi navigasi di '+rt); }
-      L('Tombol Tanya Pinta ada di layar Belajar, Pasar, Rapor, dan Literasi');
+      L('Tombol Tanya Pinta ada di layar Belajar, Pasar, Rapor, dan daftar Literasi');
+      /* Disembunyikan saat mengerjakan tantangan literasi dan misi pasar */
+      location.hash = 'literasi'; await wait(150);
+      var bl = q('[data-act="bukaLit"]:not([disabled])');
+      if(!bl) F('tidak ada tantangan literasi yang bisa dibuka'); else { bl.click(); await wait(); }
+      (window.__S.litOpen && !q('.fab')) ? L('Saat mengerjakan Tantangan Literasi: tombol Tanya Pinta disembunyikan') : F('tombol AI masih ada di tantangan literasi');
+      cl('tutupLit'); await wait();
+      q('.fab') ? L('Kembali ke daftar Literasi: tombol muncul lagi') : F('tombol tidak kembali di daftar literasi');
+      location.hash = 'pasar'; await wait(150);
+      var bm = q('[data-act="bukaMisi"]:not([disabled])');
+      if(!bm) F('tidak ada misi yang bisa dibuka'); else { bm.click(); await wait(); }
+      (window.__S.pasarOpen && !q('.fab')) ? L('Saat mengerjakan misi Pasar Pintar: tombol Tanya Pinta disembunyikan') : F('tombol AI masih ada di misi pasar');
+      cl('tutupMisi'); await wait();
+      q('.fab') ? L('Kembali ke daftar misi: tombol muncul lagi') : F('tombol tidak kembali di daftar misi');
       location.hash = 'beranda'; await wait(150);
       cl('aiBuka'); await wait();
       (q('.lembar') && /Sisa 10 pertanyaan/.test(q('.lembar').textContent) && /bruto, neto/.test(q('.lembar').textContent)) ? L('Panel obrolan umum terbuka: 10 pertanyaan, pertanyaan cepat tentang materi') : F('panel umum: '+(q('.lembar')&&q('.lembar').textContent));
