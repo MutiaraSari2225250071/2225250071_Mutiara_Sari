@@ -1417,10 +1417,9 @@ function rBeranda(){
       '<button class="tile warna" style="--h:265" data-act="go" data-arg="literasi">'+ILUS.lup+'<strong>Tantangan Literasi</strong><span>'+Object.keys(S.stats.litDone).length+' dari '+LIT.length+' tantangan selesai</span></button>'+
       '<button class="tile warna" style="--h:35" data-act="go" data-arg="pasar">'+ILUS.keranjang+'<strong>Pasar Pintar</strong><span>'+Object.keys(S.stats.pasarDone).length+' dari '+MISI.length+' misi belanja dan berjualan</span></button>'+
       '<button class="tile wide warna" style="--h:170" data-act="go" data-arg="rapor">'+ILUS.piala+'<div><strong>Rapor Saya</strong><br><span>'+S.stats.benar+' dari '+S.stats.dijawab+' soal benar</span></div></button>'+
-      (aiTersedia() ? '<button class="tile wide warna tile-ai" style="--h:48" data-act="aiUmumBuka" aria-haspopup="dialog">'+maskot('senang','mini')+'<div><strong>Tanya Pinta (AI)</strong><br><span>Tanyakan materi yang belum kamu pahami. Saat latihan soal, tombol Tanya Pinta juga muncul.</span></div></button>' : '')+
     '</div>'+
     pasangUI()+'<p class="note">Prototipe v0.7. Progres hanya tersimpan di HP ini.</p>'
-  )+nav()+(aiTersedia() && S.aiU && S.aiU.buka ? lembarAI(S.aiU, true) : '');
+  )+nav();
 }
 
 /* ================= Layar: Belajar (mesin modul) ================= */
@@ -1479,7 +1478,7 @@ function rModul(){
         '<li><span class="n">'+(n+1)+'</span><div style="display:grid;gap:8px"><span class="t">'+B.t+'</span><div class="eq"><span>'+B.pre+'</span>'+field('rump',B.label,B.unit)+'</div></div></li></ol></section>'+fbBox(m.fb)
     )+actionbar(done ? btn('Mulai latihan','keLatihan') : btn('Periksa','rumpangPeriksa',{dis:!S.vals.rump}));
   }
-  if(m.tahap==='latihan') return rLatihan(d, m) + aiUI(m);
+  if(m.tahap==='latihan') return rLatihan(d, m);
   if(m.tahap==='paas'){
     var b=''; for(var x=1;x<=9;x++){ b += '<button data-act="paas" data-arg="'+x+'" aria-pressed="'+(m.paas===x)+'">'+x+'</button>'; }
     return header('Skala usaha','Satu pertanyaan singkat','tutupModul')+wrap(
@@ -1753,7 +1752,7 @@ function rRapor(){
 
 /* ================= Aksi ================= */
 var ACT = {
-  go:function(a){ if(S.aiU) S.aiU.buka=false; S.keluarBuka=false; go(a); },
+  go:function(a){ if(S.aiU) S.aiU.buka=false; if(S.ai) S.ai.buka=false; S.keluarBuka=false; go(a); },
   mulaiNama:function(){ var el=document.getElementById('nama'); var v=(el?el.value:'').trim().slice(0,20); S.nama=v||S.namaLama||'Kawan'; S.namaLama=null; store.set('nama',S.nama); },
   /* Keluar: ganti nama (progres tetap) atau siswa baru (progres di HP ini dihapus) */
   keluarTanya:function(){ S.keluarBuka=true; S.active=null; },
@@ -1784,7 +1783,7 @@ var ACT = {
     S.mOpen = true; if(S.route!=='belajar') go('belajar'); window.scrollTo(0,0);
   },
   keModul:function(k){ mulaiModul(k); S.mOpen=true; window.scrollTo(0,0); },
-  tutupModul:function(){ S.mOpen=false; S.active=null; },
+  tutupModul:function(){ S.mOpen=false; S.active=null; if(S.ai) S.ai.buka=false; },
   istNext:function(){ var m=M(); if(m.i<D().istilah.length-1) m.i++; else { m.tahap='contoh'; m.c=1; } },
   istPrev:function(){ var m=M(); if(m.i>0) m.i--; },
   contohNext:function(){ var m=M(); if(m.c<D().contoh.langkah.length) m.c++; else { m.tahap='rumpang'; m.fb=null; clearFields(); S.active='rump'; } window.scrollTo(0,0); },
@@ -1991,8 +1990,7 @@ var ACT = {
     var p = pasang.prompt; pasang.prompt = null;
     try{ p.prompt(); p.userChoice.then(function(){ render(); }, function(){}); }catch(e){}
   },
-  aiBuka:function(){ S.ai.buka=true; S.ai.galat=null; S.active=null; },
-  aiUmumBuka:function(){ if(!S.aiU) S.aiU = aiBaru(10); S.aiU.buka=true; S.aiU.galat=null; },
+  aiBuka:function(){ var ai=aiSekarang(); ai.buka=true; ai.galat=null; S.active=null; },
   aiTutup:function(){ aiSekarang().buka=false; },
   aiCepat:function(a){ tanyaAI((aiSekarang()===S.aiU ? TANYA_UMUM : TANYA_CEPAT)[+a]); },
   aiKirimTeks:function(){ var el=document.getElementById('ai-teks'); var v=(el?el.value:'').trim().slice(0,200); if(!v) return; aiSekarang().draf=''; tanyaAI(v); },
@@ -2170,9 +2168,17 @@ var TANYA_CEPAT = ['Aku bingung mulai dari mana', 'Rumus apa yang dipakai?', 'Ap
 /* Tanya Pinta dari beranda: tanya materi secara umum, tanpa soal tertentu */
 var TANYA_UMUM = ['Apa bedanya untung dan rugi?', 'Bagaimana cara menghitung diskon?', 'Apa itu bruto, neto, dan tara?'];
 var KONTEKS_UMUM = {modul:'Umum (siswa belum mengerjakan soal tertentu)', soal:'Siswa bertanya tentang materi Aritmetika Sosial kelas VII: untung, rugi, persentase, diskon, pajak/PPN, bruto-neto-tara, bunga tunggal. Jelaskan konsepnya dengan contoh sederhana, lalu ajak siswa mencoba.'};
-function diBeranda(){ return ['belajar','literasi','pasar','rapor'].indexOf(S.route)<0; }
-/* Obrolan yang sedang dibuka: obrolan umum (beranda) atau obrolan soal (latihan) */
-function aiSekarang(){ return (diBeranda() && S.aiU) ? S.aiU : S.ai; }
+/* Sedang mengerjakan soal latihan (belum selesai)? Di sini Pinta menjawab tentang soal itu. */
+function diSoalLatihan(){
+  var m = (S.route==='belajar' && S.mOpen && S.cur) ? M() : null;
+  return !!(m && m.tahap==='latihan' && m.step!=='hasil' && S.ai);
+}
+/* Obrolan yang dipakai tombol Tanya Pinta: obrolan soal (saat latihan) atau obrolan umum (layar lain) */
+function aiSekarang(){
+  if(diSoalLatihan()) return S.ai;
+  if(!S.aiU) S.aiU = aiBaru(10);
+  return S.aiU;
+}
 function bersih(html){ return String(html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(); }
 /* AI kadang menulis rumus dalam format LaTeX ($\frac{25}{100} \times ...$). Diubah ke teks biasa agar mudah dibaca siswa. */
 function bersihLatex(t){
@@ -2222,10 +2228,13 @@ function tanyaAI(q){
     if(ai===aiSekarang()){ render(); var ob = document.querySelector('.obrolan'); if(ob) ob.scrollTop = ob.scrollHeight; }
   }, umum);
 }
-function aiUI(m){
-  if(!aiTersedia() || m.tahap!=='latihan' || m.step==='hasil') return '';
-  var fab = '<button class="fab" data-act="aiBuka" aria-haspopup="dialog">'+maskot('senang','mini')+'Tanya Pinta</button>';
-  return S.ai.buka ? lembarAI(S.ai, false) : fab;
+/* Tombol Tanya Pinta selalu ada di kanan bawah, di atas menu navigasi */
+function fabAI(){
+  if(!aiTersedia() || S.nama===null || S.keluarBuka) return '';
+  var ai = aiSekarang();
+  if(ai.buka) return lembarAI(ai, ai===S.aiU);
+  var label = ai===S.ai ? 'Tanya Pinta tentang soal ini' : 'Tanya Pinta tentang materi';
+  return '<button class="fab" data-act="aiBuka" aria-haspopup="dialog" aria-label="'+label+'">'+maskot('senang','mini')+'Tanya Pinta</button>';
 }
 function lembarAI(ai, umum){
   var cepat = umum ? TANYA_UMUM : TANYA_CEPAT;
@@ -2305,6 +2314,7 @@ function render(){
   else if(S.route==='rapor') html = rRapor();
   else html = rBeranda();
   if(S.keluarBuka && S.nama!==null) html += lembarKeluar();
+  html += fabAI();
   app.innerHTML = html;
   document.body.classList.toggle('no-anim', !S.anim);
   document.body.classList.toggle('ada-fab', !!app.querySelector('.fab'));

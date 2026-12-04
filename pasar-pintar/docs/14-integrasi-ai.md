@@ -4,9 +4,9 @@
 
 | ID | Fitur | Di mana | Aturan |
 |---|---|---|---|
-| F-70 | **Tanya Pinta** | Tombol kuning di layar soal latihan (tahap Pahami, Pilih Operasi, Hitung) | Petunjuk bertahap, maksimal 3 kalimat, diakhiri satu pertanyaan pancingan. **Tidak memberi jawaban akhir.** Maksimal 5 pertanyaan per soal. Ada 3 pertanyaan cepat + kolom ketik (maks. 200 karakter) |
+| F-70 | **Tanya Pinta (soal)** | Tombol kuning yang sama, saat mengerjakan soal latihan (tahap Pahami, Pilih Operasi, Hitung) | Petunjuk bertahap, maksimal 3 kalimat, diakhiri satu pertanyaan pancingan. **Tidak memberi jawaban akhir.** Maksimal 5 pertanyaan per soal. Ada 3 pertanyaan cepat + kolom ketik (maks. 200 karakter) |
 | F-71 | **Jelaskan kesalahanku** | Kartu di layar pembahasan, hanya jika siswa salah 2 kali | Pinta membandingkan isian siswa dengan nilai benar, menyebut langkah yang keliru dan kemungkinan penyebabnya, lalu memberi satu tips |
-| F-72 | **Tanya Pinta (AI) di beranda** | Kartu kuning "Tanya Pinta (AI)" di beranda | Siswa bertanya konsep materi (untung/rugi, diskon, pajak, bruto-neto-tara, bunga) tanpa soal tertentu. Pinta menjelaskan dengan contoh lalu mengajak mencoba. Maksimal 10 pertanyaan per sesi, 3 pertanyaan cepat + kolom ketik. Memakai aturan AI yang sama (menolak topik lain) |
+| F-72 | **Tombol Tanya Pinta selalu ada** | Tombol kuning mengambang di kanan bawah, tepat di atas menu navigasi/tombol utama, di semua layar (kecuali layar isi nama dan saat keypad terbuka) | Saat soal latihan: obrolan tentang soal itu (F-70). Di layar lain (beranda, daftar modul, contoh, pembahasan, literasi, pasar, rapor): obrolan materi umum, maksimal 10 pertanyaan per sesi. Memakai aturan AI yang sama (menolak topik lain) |
 
 Hubungan dengan CLT: Tanya Pinta adalah *scaffolding* sesuai permintaan siswa (pengganti guru saat belajar mandiri, GL03). Jelaskan kesalahanku mendukung umpan balik miskonsepsi yang lebih personal. Agar tidak menambah beban ekstrinsik, jawaban AI dibatasi pendek dan panelnya bisa ditutup.
 

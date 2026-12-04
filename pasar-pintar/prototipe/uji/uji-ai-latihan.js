@@ -17,7 +17,7 @@
       if(q('[data-act="lewatiNama"]')) cl('lewatiNama');
       location.hash='belajar'; await wait(100);
       cl('bukaModul','M4'); await wait(); cl('keLatihan'); await wait();
-      q('.fab') ? L('Tombol "Tanya Pinta" muncul di layar soal') : F('tombol Tanya Pinta tidak ada');
+      (q('.fab') && /soal ini/.test(q('.fab').getAttribute('aria-label'))) ? L('Tombol "Tanya Pinta" di layar soal menjawab tentang soal ini') : F('tombol Tanya Pinta tidak ada');
       cl('aiBuka'); await wait();
       q('.lembar') ? L('Panel Tanya Pinta terbuka') : F('panel tidak terbuka');
       cl('aiCepat','0'); await wait(30);
@@ -43,7 +43,7 @@
       cl('ditanya', s.ditanya.benar); cl('periksaDitanya'); cl('lanjutPahami'); await wait();
       cl('operasi', s.op.opsi.filter(function(o){return o[2];})[0][0]); cl('periksaOperasi'); cl('lanjutHitung'); await wait();
       for(var t=0;t<2;t++){ s.f.forEach(function(f){ cl('focus',f.key); cl('key','7'); }); cl('kpGo'); await wait(); }
-      !q('.fab') ? L('Tombol Tanya Pinta disembunyikan di layar pembahasan') : F('FAB masih tampil di hasil');
+      (q('.fab') && /materi/.test(q('.fab').getAttribute('aria-label'))) ? L('Di layar pembahasan, tombol Tanya Pinta tetap ada untuk tanya materi umum') : F('FAB pembahasan: '+(q('.fab') && q('.fab').getAttribute('aria-label')));
       cl('jelaskanSalah'); await wait(450);
       var kart = Array.prototype.slice.call(document.querySelectorAll('.card')).filter(function(c){ return /Kenapa jawabanku salah/.test(c.textContent); })[0];
       (kart && /langkah 2/.test(kart.textContent)) ? L('"Jelaskan kesalahanku" menampilkan penjelasan Pinta') : F('jelaskan kesalahan tidak tampil');

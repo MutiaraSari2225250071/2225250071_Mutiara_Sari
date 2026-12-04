@@ -11,10 +11,15 @@
   function wait(ms){ return new Promise(function(r){ setTimeout(r, ms||60); }); }
   async function jalan(){
     try{
-      var t = q('[data-act="aiUmumBuka"]');
-      (t && /Tanya Pinta \(AI\)/.test(t.textContent)) ? L('Menu "Tanya Pinta (AI)" tampil di beranda') : F('menu AI tidak ada di beranda');
-      var r = t.getBoundingClientRect(); (r.right <= window.innerWidth + 1) ? L('Menu AI tidak melebihi lebar layar ('+Math.round(r.width)+'px)') : F('menu AI terlalu lebar');
-      cl('aiUmumBuka'); await wait();
+      var t = q('.fab'), nv = q('.bnav');
+      (t && /Tanya Pinta/.test(t.textContent)) ? L('Tombol mengambang "Tanya Pinta" tampil di beranda') : F('tombol AI tidak ada di beranda');
+      var r = t.getBoundingClientRect(), rn = nv.getBoundingClientRect();
+      (r.right <= window.innerWidth + 1 && r.right > window.innerWidth - 40 && r.bottom <= rn.top) ? L('Posisi kanan bawah, tepat di atas menu navigasi (jarak '+Math.round(rn.top - r.bottom)+'px)') : F('posisi FAB: kanan '+r.right+' bawah '+r.bottom+' nav '+rn.top);
+      !q('.tile-ai') ? L('Kartu AI lama di beranda sudah tidak ada (tidak dobel)') : F('kartu AI masih ada');
+      for (var rt of ['belajar','pasar','rapor','literasi']) { location.hash = rt; await wait(150); if(!q('.fab') || !q('.bnav')) F('tombol AI/navigasi tidak ada di layar '+rt); else if(q('.fab').getBoundingClientRect().bottom > q('.bnav').getBoundingClientRect().top) F('tombol AI menutupi navigasi di '+rt); }
+      L('Tombol Tanya Pinta ada di layar Belajar, Pasar, Rapor, dan Literasi');
+      location.hash = 'beranda'; await wait(150);
+      cl('aiBuka'); await wait();
       (q('.lembar') && /Sisa 10 pertanyaan/.test(q('.lembar').textContent) && /bruto, neto/.test(q('.lembar').textContent)) ? L('Panel obrolan umum terbuka: 10 pertanyaan, pertanyaan cepat tentang materi') : F('panel umum: '+(q('.lembar')&&q('.lembar').textContent));
       cl('aiCepat','0'); await wait(30);
       /berpikir/.test(q('.lembar').textContent) ? L('Status memuat tampil') : F('memuat');
@@ -28,10 +33,10 @@
       (kiriman.length===2 && kiriman[1].riwayat.length===2 && /Sisa 8/.test(q('.lembar').textContent)) ? L('Pertanyaan ketik sendiri terkirim, riwayat ikut, sisa jadi 8') : F('ketik: '+kiriman.length);
       cl('aiTutup'); await wait();
       !q('.lembar') ? L('Panel bisa ditutup') : F('tidak tertutup');
-      cl('aiUmumBuka'); await wait();
+      cl('aiBuka'); await wait();
       document.querySelectorAll('.gelembung.siswa').length===2 ? L('Obrolan tersimpan saat dibuka lagi') : F('obrolan hilang');
       cl('go','belajar'); await wait();
-      (!q('.lembar') && !q('[data-act="aiUmumBuka"]')) ? L('Pindah ke menu Belajar: panel tertutup') : F('panel tetap terbuka');
+      (!q('.lembar') && q('.fab')) ? L('Pindah ke menu Belajar: panel tertutup, tombol tetap ada') : F('panel tetap terbuka');
       cl('bukaModul','M0'); await wait();
       L('Statistik AI: '+JSON.stringify(window.__S.stats.ai));
     }catch(e){ F('BERHENTI: '+e.message); }
