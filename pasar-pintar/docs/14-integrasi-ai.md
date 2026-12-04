@@ -6,6 +6,7 @@
 |---|---|---|---|
 | F-70 | **Tanya Pinta** | Tombol kuning di layar soal latihan (tahap Pahami, Pilih Operasi, Hitung) | Petunjuk bertahap, maksimal 3 kalimat, diakhiri satu pertanyaan pancingan. **Tidak memberi jawaban akhir.** Maksimal 5 pertanyaan per soal. Ada 3 pertanyaan cepat + kolom ketik (maks. 200 karakter) |
 | F-71 | **Jelaskan kesalahanku** | Kartu di layar pembahasan, hanya jika siswa salah 2 kali | Pinta membandingkan isian siswa dengan nilai benar, menyebut langkah yang keliru dan kemungkinan penyebabnya, lalu memberi satu tips |
+| F-72 | **Tanya Pinta (AI) di beranda** | Kartu kuning "Tanya Pinta (AI)" di beranda | Siswa bertanya konsep materi (untung/rugi, diskon, pajak, bruto-neto-tara, bunga) tanpa soal tertentu. Pinta menjelaskan dengan contoh lalu mengajak mencoba. Maksimal 10 pertanyaan per sesi, 3 pertanyaan cepat + kolom ketik. Memakai aturan AI yang sama (menolak topik lain) |
 
 Hubungan dengan CLT: Tanya Pinta adalah *scaffolding* sesuai permintaan siswa (pengganti guru saat belajar mandiri, GL03). Jelaskan kesalahanku mendukung umpan balik miskonsepsi yang lebih personal. Agar tidak menambah beban ekstrinsik, jawaban AI dibatasi pendek dan panelnya bisa ditutup.
 
@@ -98,6 +99,8 @@ Klik **Deploy** → **Manage deployments** → ikon pensil → Version: **New ve
 
 - Temuan: model terbaru kadang membalas 503 (penuh), sehingga ditambahkan model cadangan otomatis. Gemini kadang menulis rumus LaTeX, sehingga aplikasi mengubahnya ke teks biasa (`bersihLatex`) dan aturan AI melarangnya.
 - Masih perlu: periksa kualitas petunjuk pada beberapa soal dari tiap modul (M0–M7) dan Tantangan Literasi saat uji coba.
+
+Uji otomatis aplikasi (termasuk fitur AI dengan jawaban tiruan) disimpan di `prototipe/uji/`. Jalankan dari folder `prototipe`: `powershell -ExecutionPolicy Bypass -File uji\jalankan-uji.ps1`.
 
 ## 7. Data Penelitian
 

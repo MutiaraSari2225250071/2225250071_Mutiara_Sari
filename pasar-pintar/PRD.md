@@ -166,6 +166,7 @@ Rincian, arsitektur, privasi, dan panduan pemasangan ada di [docs/14-integrasi-a
 |---|---|---|---|
 | F-70 | **Tanya Pinta**: petunjuk bertahap dari AI di layar soal, tanpa memberi jawaban akhir, maks. 5 pertanyaan per soal | S | GL03, IL05 |
 | F-71 | **Jelaskan kesalahanku**: setelah 2 kali salah, AI menjelaskan langkah yang keliru dan penyebabnya | S | IL02, F-22 |
+| F-72 | **Tanya Pinta (AI) di beranda**: menu untuk bertanya konsep materi secara umum (tanpa soal tertentu), maksimal 10 pertanyaan per sesi | S | GL03, F-70 |
 | NF-15 | API key hanya di Script Properties Google Apps Script (perantara). Tidak ada identitas siswa yang dikirim ke AI. Fitur AI opsional dan aplikasi tetap berjalan tanpa AI/internet | M | NF-08 |
 
 ### 6.7 Akun dan Pengaturan
