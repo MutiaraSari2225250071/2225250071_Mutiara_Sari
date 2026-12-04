@@ -94,6 +94,7 @@ module.exports = async function handler(req, res) {
   const payload = { systemInstruction: { parts: [{ text: PROMPT[jenis] }] }, contents };
 
   let h;
+  const mulai = Date.now();
   try {
     let daftar = ambilModelDiatur() ? [ambilModelDiatur()] : await daftarModel(kunci);
     if (!daftar.length) daftar = [MODEL_BAWAAN];
@@ -103,15 +104,16 @@ module.exports = async function handler(req, res) {
       daftar = await daftarModel(kunci);
       if (daftar.length) h = await tanyaGemini(kunci, daftar[0], payload);
     }
-    // model sedang penuh (503) → coba maksimal 2 model cadangan
-    for (let c = 1; c < Math.min(daftar.length, 3) && h.kode >= 500 && !ambilModelDiatur(); c++) h = await tanyaGemini(kunci, daftar[c], payload);
+    // model sedang penuh (5xx) atau kuota gratisnya habis (429) → coba maksimal 3 model cadangan.
+    // Setiap model Gemini punya kuota sendiri, jadi model lain sering masih bisa dipakai.
+    for (let c = 1; c < Math.min(daftar.length, 4) && (h.kode >= 500 || h.kode === 429) && !ambilModelDiatur() && Date.now() - mulai < 36000; c++) h = await tanyaGemini(kunci, daftar[c], payload);
   } catch (e) {
     return kirim(res, 502, { galat: 'Layanan AI tidak bisa dihubungi. Coba lagi nanti.' });
   }
   if (h.kode !== 200) {
     let pesan = 'Layanan AI sedang bermasalah (' + h.kode + ').';
     if (/API_KEY_INVALID|API key not valid/i.test(h.isi)) pesan = 'API key Gemini tidak valid.';
-    else if (h.kode === 429) pesan = 'Jatah AI gratis sudah habis.';
+    else if (h.kode === 429) pesan = 'Jatah AI gratis sedang habis. Tunggu sebentar.';
     else if (h.kode === 404) pesan = 'Model AI tidak ditemukan.';
     else if (h.kode >= 500) pesan = 'Pinta sedang ramai dipakai.';
     return kirim(res, 502, { galat: pesan + ' Coba lagi nanti.' });

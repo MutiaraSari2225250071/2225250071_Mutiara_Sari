@@ -5,11 +5,12 @@
   var handler = window.module.exports;
   var KUNCI = 'AIzaSyA1234567890abcdefghijklmnopqrstuv';
   var DAFTAR = ['gemini-2.5-flash','gemini-3.0-flash','gemini-3.0-flash-lite','gemini-3.5-flash-preview','gemini-3.0-flash-image','gemini-3.0-pro'];
-  var dipanggil = [], terakhir = null, lambat = [], sibuk = [], pensiun = [], balas = 'Coba hitung potongannya dulu: 25% dari harga awal. Hasil akhirnya Rp90.000 kok. Berapa potongannya?', kodeBalas = 200, daftarDiminta = 0;
+  var dipanggil = [], terakhir = null, kuota = [], lambat = [], sibuk = [], pensiun = [], balas = 'Coba hitung potongannya dulu: 25% dari harga awal. Hasil akhirnya Rp90.000 kok. Berapa potongannya?', kodeBalas = 200, daftarDiminta = 0;
   window.fetch = function(url, opt){
     if (/\/models\?/.test(url)) { daftarDiminta++; return Promise.resolve(new Response(JSON.stringify({models: DAFTAR.map(function(n){ return {name:'models/'+n, supportedGenerationMethods:['generateContent']}; })}), {status:200})); }
     var nm = url.match(/models\/([^:]+):/)[1]; dipanggil.push(nm);
     terakhir = {url:url, opt:opt, body:JSON.parse(opt.body)};
+    if (kuota.indexOf(nm) >= 0) return Promise.resolve(new Response('{"error":{"code":429}}', {status:429}));
     if (lambat.indexOf(nm) >= 0) { var e = new Error('timeout'); e.name = 'TimeoutError'; return Promise.reject(e); }
     if (sibuk.indexOf(nm) >= 0) return Promise.resolve(new Response('{"error":{"code":503}}', {status:503}));
     if (pensiun.indexOf(nm) >= 0) return Promise.resolve(new Response('{"error":{"code":404}}', {status:404}));
@@ -57,11 +58,14 @@
     lambat = [];
     sibuk = DAFTAR.slice(); dipanggil = [];
     r = await panggil('POST', {jenis:'petunjuk', konteks:konteks}, ASAL);
-    (r.status===502 && /ramai dipakai/.test(r.j.galat) && dipanggil.length===3) ? L('Semua sibuk → maksimal 3 percobaan, pesan "'+r.j.galat+'"') : F('semua sibuk '+dipanggil.length+' '+JSON.stringify(r.j));
+    (r.status===502 && /ramai dipakai/.test(r.j.galat) && dipanggil.length===4) ? L('Semua sibuk → maksimal 4 percobaan, pesan "'+r.j.galat+'"') : F('semua sibuk '+dipanggil.length+' '+JSON.stringify(r.j));
     sibuk = []; pensiun = ['gemini-3.0-flash']; DAFTAR = DAFTAR.filter(function(n){ return n!=='gemini-3.0-flash'; }); var n0 = daftarDiminta; dipanggil = [];
     r = await panggil('POST', {jenis:'petunjuk', konteks:konteks}, ASAL);
     (r.status===200 && daftarDiminta===n0+1 && dipanggil[dipanggil.length-1]==='gemini-3.0-flash-lite') ? L('Model dipensiunkan (404) → daftar model diambil ulang, pindah ke '+dipanggil[dipanggil.length-1]) : F('pensiun '+dipanggil.join(',')+' '+daftarDiminta);
-    pensiun = []; kodeBalas = 400;
+    pensiun = []; kuota = ['gemini-3.0-flash-lite']; dipanggil = [];
+    r = await panggil('POST', {jenis:'petunjuk', konteks:konteks}, ASAL);
+    (r.status===200 && dipanggil.length===2 && dipanggil[0]==='gemini-3.0-flash-lite') ? L('Kuota model habis (429) → model cadangan ('+dipanggil.join(' → ')+')') : F('kuota cadangan '+dipanggil.join(',')+' '+JSON.stringify(r.j));
+    kuota = []; kodeBalas = 400;
     r = await panggil('POST', {jenis:'petunjuk', konteks:konteks}, ASAL);
     /API key Gemini tidak valid/.test(r.j.galat) ? L('Kunci ditolak Google → pesan jelas') : F('400');
     kodeBalas = 429;
