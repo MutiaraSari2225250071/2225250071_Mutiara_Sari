@@ -35,7 +35,11 @@
     r = await panggil('GET');
     (r.j.status==='ok' && r.j.model==='gemini-3.0-flash' && JSON.stringify(r.j).indexOf(KUNCI)<0 && r.h['cache-control']==='no-store') ? L('Cek kesehatan ok, model stabil terbaru dipilih ('+r.j.model+'), kunci tidak ditampilkan') : F('GET ok '+JSON.stringify(r.j));
     r = await panggil('POST', {jenis:'petunjuk', konteks:konteks}, 'https://situs-lain.com');
-    r.status===403 ? L('Permintaan dari situs lain ditolak (403)') : F('asal lain '+r.status);
+    (r.status===403 && !r.h['access-control-allow-origin']) ? L('Permintaan dari situs lain ditolak (403), tanpa izin CORS') : F('asal lain '+r.status);
+    r = await panggil('POST', {jenis:'petunjuk', konteks:konteks, pertanyaan:'Apa itu diskon?'}, 'https://mutiarasari2225250071.github.io');
+    (r.status===200 && r.h['access-control-allow-origin']==='https://mutiarasari2225250071.github.io') ? L('Versi GitHub Pages boleh memakai perantara Vercel (CORS diizinkan)') : F('github pages '+r.status+' '+JSON.stringify(r.h));
+    var opsi = await new Promise(function(ok){ var res = {statusCode:200, h:{}, setHeader:function(k,v){ this.h[k.toLowerCase()]=v; }, end:function(){ ok(this); }}; handler({method:'OPTIONS', headers:{host:'pasar-pintar.vercel.app', origin:'https://mutiarasari2225250071.github.io'}}, res); });
+    (opsi.statusCode===204 && /POST/.test(opsi.h['access-control-allow-methods'])) ? L('Permintaan OPTIONS (preflight) dijawab 204') : F('options '+opsi.statusCode);
     r = await panggil('POST', '{"jenis":"petunjuk","konteks":'+JSON.stringify(konteks)+',"pertanyaan":"Aku bingung","rahasia":[90000],"riwayat":[{"peran":"user","isi":"halo"},{"peran":"assistant","isi":"Hai"},{"peran":"user","isi":"tolong"}]}', ASAL);
     (r.status===200 && r.j.jawab && !/90\.000/.test(r.j.jawab)) ? L('Data text/plain dibaca, jawaban akhir disembunyikan → "'+r.j.jawab+'"') : F('petunjuk '+r.status+' '+JSON.stringify(r.j));
     (terakhir.opt.headers['x-goog-api-key']===KUNCI && /JANGAN PERNAH/.test(terakhir.body.systemInstruction.parts[0].text) && /LaTeX/.test(terakhir.body.systemInstruction.parts[0].text)) ? L('Gemini dipanggil dengan kunci bersih dari Environment Variable dan aturan AI') : F('panggilan');
@@ -70,7 +74,7 @@
     /API key Gemini tidak valid/.test(r.j.galat) ? L('Kunci ditolak Google → pesan jelas') : F('400');
     kodeBalas = 429;
     r = await panggil('POST', {jenis:'petunjuk', konteks:konteks}, ASAL);
-    /Jatah AI gratis/.test(r.j.galat) ? L('Jatah habis → pesan jelas') : F('429');
+    (/kuota AI dari Google/.test(r.j.galat) && /bukan batas pertanyaanmu/.test(r.j.galat)) ? L('Kuota habis di semua model → pesan jelas, bukan batas pertanyaan siswa') : F('429 '+r.j.galat);
     kodeBalas = 200;
     r = await panggil('POST', 'bukan json', ASAL);
     r.status===400 ? L('Data rusak ditolak (400)') : F('json rusak '+r.status);

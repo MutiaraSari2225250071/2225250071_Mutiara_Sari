@@ -391,12 +391,12 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!impor
 var app = document.getElementById('app');
 var kp = document.getElementById('keypad');
 
-/* Alamat perantara AI (lihat docs/14). API key TIDAK PERNAH ditaruh di aplikasi.
-   - Dibuka dari Vercel (atau domain sendiri): perantara di domain yang sama, api/pinta (web/api/pinta.js).
-   - Dibuka dari GitHub Pages atau file lokal: perantara Google Apps Script (ai-proxy/Code.gs).
-   Kosong = fitur AI disembunyikan. */
-var AI_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzc9vtRDFyeCRdrSSffoB7bnQUQ4SD-N5aHoZ4fbLAFYxpx5ijvM9cwtuHKPQCmZh4qKw/exec';
-var AI_URL = (/^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? 'api/pinta' : AI_APPS_SCRIPT;
+/* Alamat perantara AI (Vercel, web/api/pinta.js; lihat docs/14). API key TIDAK PERNAH ditaruh di aplikasi.
+   - Dibuka dari Vercel: alamat di domain yang sama (api/pinta).
+   - Dibuka dari GitHub Pages atau file lokal: alamat Vercel lengkap.
+   Kosong = fitur AI disembunyikan. Cadangan lama (Google Apps Script): ai-proxy/Code.gs. */
+var AI_VERCEL = 'https://2225250071mutiarasari-pasar-pintar.vercel.app/api/pinta';
+var AI_URL = /\.vercel\.app$/.test(location.hostname) ? 'api/pinta' : AI_VERCEL;
 
 /* ================= Matematika (data umum → JavaScript) ================= */
 function grp(s){ return String(s).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }

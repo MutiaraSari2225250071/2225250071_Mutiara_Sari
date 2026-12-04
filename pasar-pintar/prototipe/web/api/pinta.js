@@ -15,6 +15,8 @@
  */
 
 const MODEL_BAWAAN = 'gemini-2.5-flash';
+/* Versi GitHub Pages juga boleh memakai perantara ini (selain domain Vercel sendiri) */
+const ASAL_BAWAAN = ['https://mutiarasari2225250071.github.io'];
 const BATAS_PERMINTAAN = 40;            // per alamat IP ...
 const JENDELA_MS = 10 * 60 * 1000;      // ... setiap 10 menit
 const jejak = new Map();
@@ -46,6 +48,19 @@ const PROMPT = {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  /* Hanya aplikasi ini (domain yang sama), GitHub Pages, atau alamat yang diizinkan yang boleh memakai perantara */
+  const asal = req.headers.origin || '';
+  const izin = ASAL_BAWAAN.concat(String(process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean));
+  let asalHost = '';
+  try { asalHost = asal ? new URL(asal).host : ''; } catch (e) { asalHost = '?'; }
+  const asalBoleh = !asal || asalHost === req.headers.host || izin.includes(asal);
+  if (asal && asalBoleh) {
+    res.setHeader('Access-Control-Allow-Origin', asal);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  res.setHeader('Vary', 'Origin');
+  if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
   const kunci = bersihkanKunci(process.env.GEMINI_API_KEY);
   const valid = kunciValid(kunci);
 
@@ -63,12 +78,8 @@ module.exports = async function handler(req, res) {
   }
   if (req.method !== 'POST') return kirim(res, 405, { galat: 'Metode tidak didukung.' });
 
-  /* Hanya aplikasi ini (domain yang sama) atau alamat yang diizinkan yang boleh memakai perantara */
-  const asal = req.headers.origin || '';
-  const izin = String(process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  let asalHost = '';
-  try { asalHost = asal ? new URL(asal).host : ''; } catch (e) { asalHost = '?'; }
-  if (asal && asalHost !== req.headers.host && !izin.includes(asal)) return kirim(res, 403, { galat: 'Asal permintaan tidak diizinkan.' });
+  if (!asalBoleh) return kirim(res, 403, { galat: 'Asal permintaan tidak diizinkan.' });
+
 
   if (!valid) return kirim(res, 500, { galat: 'Layanan AI belum diatur. Coba lagi nanti.' });
   const ip = String(req.headers['x-forwarded-for'] || 'tanpa-ip').split(',')[0].trim();
@@ -113,7 +124,7 @@ module.exports = async function handler(req, res) {
   if (h.kode !== 200) {
     let pesan = 'Layanan AI sedang bermasalah (' + h.kode + ').';
     if (/API_KEY_INVALID|API key not valid/i.test(h.isi)) pesan = 'API key Gemini tidak valid.';
-    else if (h.kode === 429) pesan = 'Jatah AI gratis sedang habis. Tunggu sebentar.';
+    else if (h.kode === 429) return kirim(res, 502, { galat: 'Pinta sedang istirahat karena kuota AI dari Google habis untuk sementara. Ini bukan batas pertanyaanmu. Coba lagi beberapa menit lagi, ya.' });
     else if (h.kode === 404) pesan = 'Model AI tidak ditemukan.';
     else if (h.kode >= 500) pesan = 'Pinta sedang ramai dipakai.';
     return kirim(res, 502, { galat: pesan + ' Coba lagi nanti.' });

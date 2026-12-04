@@ -84,8 +84,12 @@ Aplikasi memilih perantara secara otomatis:
 
 | Aplikasi dibuka dari | Perantara yang dipakai |
 |---|---|
-| Vercel (atau domain sendiri) | `api/pinta` di Vercel |
-| GitHub Pages / file lokal | Google Apps Script (`ai-proxy/Code.gs`) |
+| Vercel | `api/pinta` (domain yang sama) |
+| GitHub Pages / file lokal | `https://2225250071mutiarasari-pasar-pintar.vercel.app/api/pinta` (diizinkan lewat CORS) |
+
+Google Apps Script (`ai-proxy/Code.gs`) tidak dipakai lagi oleh aplikasi dan hanya disimpan sebagai cadangan. Alasan: versi Apps Script tidak bisa pindah ke model cadangan saat kuota habis, sehingga siswa sering melihat pesan "jatah AI habis" (4 Desember 2026).
+
+Pesan kuota dibuat jelas: "Pinta sedang istirahat karena kuota AI dari Google habis untuk sementara. Ini bukan batas pertanyaanmu." agar tidak tertukar dengan "Sisa N pertanyaan" di panel.
 
 ### Langkah pemasangan
 1. Buka **vercel.com** → **Sign Up / Log In** → pilih **Continue with GitHub** (akun GitHub pemilik repositori).
