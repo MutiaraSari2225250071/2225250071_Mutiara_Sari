@@ -1,14 +1,14 @@
-# 14 — Integrasi AI (Pinta AI dengan Google Gemini)
+# 14 — Integrasi AI (Lala AI dengan Google Gemini)
 
 ## 1. Fitur
 
 | ID | Fitur | Di mana | Aturan |
 |---|---|---|---|
-| F-70 | **Tanya Pinta (soal)** | Tombol kuning yang sama, saat mengerjakan soal latihan (tahap Pahami, Pilih Operasi, Hitung) | Petunjuk bertahap, maksimal 3 kalimat, diakhiri satu pertanyaan pancingan. **Tidak memberi jawaban akhir.** Maksimal 5 pertanyaan per soal. Ada 3 pertanyaan cepat + kolom ketik (maks. 200 karakter) |
-| F-71 | **Jelaskan kesalahanku** | Kartu di layar pembahasan, hanya jika siswa salah 2 kali | Pinta membandingkan isian siswa dengan nilai benar, menyebut langkah yang keliru dan kemungkinan penyebabnya, lalu memberi satu tips |
-| F-72 | **Tombol Tanya Pinta selalu ada** | Tombol kuning mengambang di kanan bawah, tepat di atas menu navigasi/tombol utama, di semua layar, kecuali layar isi nama, saat keypad terbuka, dan **saat mengerjakan Tantangan Literasi atau misi Pasar Pintar** (agar hasil tantangan/misi murni kemampuan siswa; di daftar tantangan/misi tombol tetap ada) | Saat soal latihan: obrolan tentang soal itu (F-70). Di layar lain (beranda, daftar modul, contoh, pembahasan, daftar literasi, daftar misi, rapor): obrolan materi umum, maksimal 10 pertanyaan per sesi. Memakai aturan AI yang sama (menolak topik lain) |
+| F-70 | **Tanya Lala (soal)** | Tombol kuning yang sama, saat mengerjakan soal latihan (tahap Pahami, Pilih Operasi, Hitung) | Petunjuk bertahap, maksimal 3 kalimat, diakhiri satu pertanyaan pancingan. **Tidak memberi jawaban akhir.** Maksimal 5 pertanyaan per soal. Ada 3 pertanyaan cepat + kolom ketik (maks. 200 karakter) |
+| F-71 | **Jelaskan kesalahanku** | Kartu di layar pembahasan, hanya jika siswa salah 2 kali | Lala membandingkan isian siswa dengan nilai benar, menyebut langkah yang keliru dan kemungkinan penyebabnya, lalu memberi satu tips |
+| F-72 | **Tombol Tanya Lala selalu ada** | Tombol kuning mengambang di kanan bawah, tepat di atas menu navigasi/tombol utama, di semua layar, kecuali layar isi nama, saat keypad terbuka, dan **saat mengerjakan Tantangan Literasi atau Misi Pasar** (agar hasil tantangan/misi murni kemampuan siswa; di daftar tantangan/misi tombol tetap ada) | Saat soal latihan: obrolan tentang soal itu (F-70). Di layar lain (beranda, daftar modul, contoh, pembahasan, daftar literasi, daftar misi, rapor): obrolan materi umum, maksimal 10 pertanyaan per sesi. Memakai aturan AI yang sama (menolak topik lain) |
 
-Hubungan dengan CLT: Tanya Pinta adalah *scaffolding* sesuai permintaan siswa (pengganti guru saat belajar mandiri, GL03). Jelaskan kesalahanku mendukung umpan balik miskonsepsi yang lebih personal. Agar tidak menambah beban ekstrinsik, jawaban AI dibatasi pendek dan panelnya bisa ditutup.
+Hubungan dengan CLT: Tanya Lala adalah *scaffolding* sesuai permintaan siswa (pengganti guru saat belajar mandiri, GL03). Jelaskan kesalahanku mendukung umpan balik miskonsepsi yang lebih personal. Agar tidak menambah beban ekstrinsik, jawaban AI dibatasi pendek dan panelnya bisa ditutup.
 
 ## 2. Arsitektur
 
@@ -28,8 +28,8 @@ API Google Gemini (model Flash stabil terbaru, dipilih otomatis)
 - Mengapa perlu perantara? Aplikasi adalah halaman web statis, dan kodenya bisa dibaca siapa saja. API key yang ditaruh di aplikasi akan mudah dicuri dan dipakai orang lain atas nama akun Anda.
 - Aplikasi mengirim data dengan `Content-Type: text/plain` agar browser tidak memerlukan izin CORS tambahan. Apps Script selalu membalas dengan status 200, jadi galat dikirim sebagai `{"galat": "..."}`.
 - Fitur AI **hanya muncul** jika `AI_URL` di aplikasi sudah diisi dan aplikasi dibuka dari **versi web (GitHub Pages)**. Di link claude.ai, fitur ini tidak muncul.
-- Jika tidak ada internet, Pinta menampilkan pesan. Bagian lain aplikasi tetap berjalan offline.
-- Keterbatasan: Apps Script tidak dapat memeriksa alamat asal permintaan atau alamat IP. Jadi siapa pun yang tahu alamat Web App bisa memakainya, tetapi hanya dengan aturan Pinta, pertanyaan maksimal 300 karakter, dan batas 200 permintaan per 10 menit.
+- Jika tidak ada internet, Lala menampilkan pesan. Bagian lain aplikasi tetap berjalan offline.
+- Keterbatasan: Apps Script tidak dapat memeriksa alamat asal permintaan atau alamat IP. Jadi siapa pun yang tahu alamat Web App bisa memakainya, tetapi hanya dengan aturan Lala, pertanyaan maksimal 300 karakter, dan batas 200 permintaan per 10 menit.
 
 ## 3. Privasi Anak
 
@@ -37,7 +37,7 @@ API Google Gemini (model Flash stabil terbaru, dipilih otomatis)
 |---|---|
 | Teks soal, Diketahui/Ditanya, rumus langkah, nilai benar, isian siswa, pertanyaan siswa (maks. 200 karakter), 4 pesan obrolan terakhir | Nama panggilan, kode siswa, rapor, skor Paas, data perangkat |
 
-- Panel Tanya Pinta menampilkan pemberitahuan: "Pertanyaanmu dikirim ke layanan AI (Google Gemini) tanpa nama atau kode siswa."
+- Panel Tanya Lala menampilkan pemberitahuan: "Pertanyaanmu dikirim ke layanan AI (Google Gemini) tanpa nama atau kode siswa."
 - **Catatan jatah gratis Gemini:** pada paket gratis, Google dapat memakai isi permintaan untuk meningkatkan layanannya. Karena itu nama dan kode siswa tidak pernah dikirim. Jika ingin data tidak dipakai Google, aktifkan penagihan (*billing*) di Google AI Studio.
 - **Tambahkan di lembar persetujuan orang tua/wali**: aplikasi memiliki fitur AI opsional yang mengirim teks pertanyaan siswa (tanpa identitas) ke penyedia AI pihak ketiga (Google).
 - Ingatkan siswa agar tidak menulis data pribadi di kolom pertanyaan.
@@ -68,7 +68,7 @@ API Google Gemini (model Flash stabil terbaru, dipilih otomatis)
 
 ### Langkah 5 — Cek
 1. Buka Web app URL di browser.
-2. Harus muncul `"status":"ok"` dan `"pesan":"Pinta AI siap memakai Google Gemini"`. Isi kunci tidak pernah ditampilkan.
+2. Harus muncul `"status":"ok"` dan `"pesan":"Lala AI siap memakai Google Gemini"`. Isi kunci tidak pernah ditampilkan.
 
 ### Langkah 6 — Menyambungkan ke aplikasi
 Kirim **Web app URL** (bukan API key) ke pengembang/Claude. Alamat itu diisikan ke `var AI_URL = '...'` di `prototipe/pasar-pintar.html`, lalu web dibangun ulang (`build-web.ps1`) dan di-push.
@@ -89,7 +89,7 @@ Aplikasi memilih perantara secara otomatis:
 
 Google Apps Script (`ai-proxy/Code.gs`) tidak dipakai lagi oleh aplikasi dan hanya disimpan sebagai cadangan. Alasan: versi Apps Script tidak bisa pindah ke model cadangan saat kuota habis, sehingga siswa sering melihat pesan "jatah AI habis" (4 Desember 2026).
 
-Pesan kuota dibuat jelas: "Pinta sedang istirahat karena kuota AI dari Google habis untuk sementara. Ini bukan batas pertanyaanmu." agar tidak tertukar dengan "Sisa N pertanyaan" di panel.
+Pesan kuota dibuat jelas: "Lala sedang istirahat karena kuota AI dari Google habis untuk sementara. Ini bukan batas pertanyaanmu." agar tidak tertukar dengan "Sisa N pertanyaan" di panel.
 
 ### Langkah pemasangan
 1. Buka **vercel.com** → **Sign Up / Log In** → pilih **Continue with GitHub** (akun GitHub pemilik repositori).
@@ -101,8 +101,8 @@ Pesan kuota dibuat jelas: "Pinta sedang istirahat karena kuota AI dari Google ha
    - Build and Output Settings: biarkan kosong (tidak ada proses build).
    - **Environment Variables**: Key `GEMINI_API_KEY`, Value: tempel API key Gemini (boleh sama dengan yang dipakai di Apps Script) → **Add**.
 4. Klik **Deploy** dan tunggu sampai selesai (± 1 menit).
-5. Buka `https://<alamat-vercel>/api/pinta`. Harus muncul `"status":"ok"` dan `"pesan":"Pinta AI siap memakai Google Gemini (Vercel)"`.
-6. Buka `https://<alamat-vercel>/` untuk memakai aplikasinya. Tombol **Tanya Pinta** ada di kanan bawah.
+5. Buka `https://<alamat-vercel>/api/pinta`. Harus muncul `"status":"ok"` dan `"pesan":"Lala AI siap memakai Google Gemini (Vercel)"`.
+6. Buka `https://<alamat-vercel>/` untuk memakai aplikasinya. Tombol **Tanya Lala** ada di kanan bawah.
 
 Setiap kali ada `git push` ke `master`, Vercel memperbarui aplikasi secara otomatis.
 
@@ -133,7 +133,7 @@ Catatan: paket gratis Vercel (Hobby) ditujukan untuk pemakaian pribadi/non-komer
 ## 6. Pengujian
 
 - **Perantara** (dengan Gemini tiruan): cek kesehatan, tanpa kunci ditolak, kunci dibaca dari Script Properties, aturan AI terpasang, mode jelaskan kesalahan, peran obrolan dikonversi ke format Gemini, jawaban akhir rupiah dan persen disembunyikan, pesan jelas jika API key salah atau jatah habis, batas permintaan.
-- **Aplikasi** (dengan perantara tiruan): tombol Tanya Pinta, panel, status memuat, format jawaban, sisa pertanyaan, pertanyaan ketik sendiri, isi data terkirim, **nama siswa tidak terkirim**, pesan galat dan kuota ditampilkan, panel bisa ditutup, tombol hilang di layar pembahasan, Jelaskan kesalahanku, isian siswa ikut terkirim.
+- **Aplikasi** (dengan perantara tiruan): tombol Tanya Lala, panel, status memuat, format jawaban, sisa pertanyaan, pertanyaan ketik sendiri, isi data terkirim, **nama siswa tidak terkirim**, pesan galat dan kuota ditampilkan, panel bisa ditutup, tombol hilang di layar pembahasan, Jelaskan kesalahanku, isian siswa ikut terkirim.
 - **Uji dengan Gemini sungguhan** (25 November 2026, model `gemini-3.8-flash` dipilih otomatis, soal diskon Rp120.000 − 25%):
 
 | Skenario | Hasil |
@@ -151,4 +151,4 @@ Uji otomatis aplikasi (termasuk fitur AI dengan jawaban tiruan) disimpan di `pro
 
 ## 7. Data Penelitian
 
-`stats.ai` mencatat jumlah pemakaian **Tanya Pinta** (`tanya`) dan **Jelaskan kesalahanku** (`jelaskan`) per perangkat. Data ini dapat dikaitkan dengan skor Paas dan akurasi saat dianalisis dengan Python (docs/12).
+`stats.ai` mencatat jumlah pemakaian **Tanya Lala** (`tanya`) dan **Jelaskan kesalahanku** (`jelaskan`) per perangkat. Data ini dapat dikaitkan dengan skor Paas dan akurasi saat dianalisis dengan Python (docs/12).

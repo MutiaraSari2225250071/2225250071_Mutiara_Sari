@@ -133,7 +133,7 @@ HP siswa sering terganggu: ada telepon masuk, aplikasi ditutup paksa, baterai ha
 
 ## 7. Kinerja di HP Kelas Bawah
 
-- **Pecah kode per halaman** (`React.lazy` + `Suspense`): Mode Belajar, Pasar Pintar, dan Rapor dimuat terpisah.
+- **Pecah kode per halaman** (`React.lazy` + `Suspense`): Mode Belajar, Misi Pasar, dan Rapor dimuat terpisah.
 - **Konten JSON dimuat per modul**, bukan sekaligus.
 - **Font**: pakai font sistem, atau satu font WOFF2 yang di-*subset* (hanya huruf Latin) dan di-*host* sendiri, dengan `font-display: swap`.
 - **SVG** dioptimalkan (SVGO); ilustrasi berulang memakai `<symbol>`/`<use>`.

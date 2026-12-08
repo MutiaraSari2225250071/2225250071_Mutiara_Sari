@@ -129,7 +129,7 @@ Cek Kewajaran otomatis setelah menjawab:
 - Untung: harga jual > harga beli?
 - Pajak: total > harga sebelum pajak?
 
-## 5. Mode Pasar Pintar (Simulasi)
+## 5. Mode Misi Pasar (Simulasi)
 
 Simulasi ditempatkan **setelah** siswa menguasai skema dasar di Mode Belajar, karena simulasi punya banyak elemen (anggaran, beberapa barang, diskon berbeda) dan bisa membebani pemula.
 

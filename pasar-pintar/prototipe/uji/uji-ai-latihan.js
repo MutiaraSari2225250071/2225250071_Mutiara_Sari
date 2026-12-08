@@ -17,14 +17,14 @@
       if(q('[data-act="lewatiNama"]')) cl('lewatiNama');
       location.hash='belajar'; await wait(100);
       cl('bukaModul','M4'); await wait(); cl('keLatihan'); await wait();
-      (q('.fab') && /soal ini/.test(q('.fab').getAttribute('aria-label'))) ? L('Tombol "Tanya Pinta" di layar soal menjawab tentang soal ini') : F('tombol Tanya Pinta tidak ada');
+      (q('.fab') && /soal ini/.test(q('.fab').getAttribute('aria-label'))) ? L('Tombol "Tanya Lala" di layar soal menjawab tentang soal ini') : F('tombol Tanya Lala tidak ada');
       cl('aiBuka'); await wait();
-      q('.lembar') ? L('Panel Tanya Pinta terbuka') : F('panel tidak terbuka');
+      q('.lembar') ? L('Panel Tanya Lala terbuka') : F('panel tidak terbuka');
       cl('aiCepat','0'); await wait(30);
-      q('.memuat') ? L('Status "Pinta sedang berpikir…" tampil') : F('status memuat tidak tampil');
+      q('.memuat') ? L('Status "Lala sedang berpikir…" tampil') : F('status memuat tidak tampil');
       await wait(400);
       var g = document.querySelectorAll('.gelembung.pinta');
-      (g.length && /Diketahui/.test(g[g.length-1].textContent) && g[g.length-1].querySelector('b')) ? L('Jawaban Pinta tampil (teks tebal diformat)') : F('jawaban Pinta tidak tampil');
+      (g.length && /Diketahui/.test(g[g.length-1].textContent) && g[g.length-1].querySelector('b')) ? L('Jawaban Lala tampil (teks tebal diformat)') : F('jawaban Lala tidak tampil');
       /Sisa 4/.test(q('.lembar').textContent) ? L('Sisa pertanyaan berkurang menjadi 4') : F('sisa pertanyaan');
       var inp = q('#ai-teks'); inp.value = 'Kenapa harus dikurangi?'; inp.dispatchEvent(new Event('input',{bubbles:true}));
       cl('aiKirimTeks'); await wait(450);
@@ -43,10 +43,10 @@
       cl('ditanya', s.ditanya.benar); cl('periksaDitanya'); cl('lanjutPahami'); await wait();
       cl('operasi', s.op.opsi.filter(function(o){return o[2];})[0][0]); cl('periksaOperasi'); cl('lanjutHitung'); await wait();
       for(var t=0;t<2;t++){ s.f.forEach(function(f){ cl('focus',f.key); cl('key','7'); }); cl('kpGo'); await wait(); }
-      (q('.fab') && /materi/.test(q('.fab').getAttribute('aria-label'))) ? L('Di layar pembahasan, tombol Tanya Pinta tetap ada untuk tanya materi umum') : F('FAB pembahasan: '+(q('.fab') && q('.fab').getAttribute('aria-label')));
+      (q('.fab') && /materi/.test(q('.fab').getAttribute('aria-label'))) ? L('Di layar pembahasan, tombol Tanya Lala tetap ada untuk tanya materi umum') : F('FAB pembahasan: '+(q('.fab') && q('.fab').getAttribute('aria-label')));
       cl('jelaskanSalah'); await wait(450);
       var kart = Array.prototype.slice.call(document.querySelectorAll('.card')).filter(function(c){ return /Kenapa jawabanku salah/.test(c.textContent); })[0];
-      (kart && /langkah 2/.test(kart.textContent)) ? L('"Jelaskan kesalahanku" menampilkan penjelasan Pinta') : F('jelaskan kesalahan tidak tampil');
+      (kart && /langkah 2/.test(kart.textContent)) ? L('"Jelaskan kesalahanku" menampilkan penjelasan Lala') : F('jelaskan kesalahan tidak tampil');
       var bk = kiriman[kiriman.length-1];
       (bk.jenis==='kesalahan' && bk.konteks.langkah[1].isianSiswa==='77') ? L('Isian siswa yang salah (77) ikut dikirim untuk dianalisis') : F('isian siswa: '+JSON.stringify(bk.konteks.langkah));
       var lx = window.__fmtAI('Ingat, $\\frac{25}{100} \\times \\text{Rp}120.000$. Berapa?');

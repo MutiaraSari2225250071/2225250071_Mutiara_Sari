@@ -1,4 +1,4 @@
-<title>Pasar Pintar</title>
+<title>Math Market</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0F766E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,7 +93,7 @@ body.kp-open .wrap{padding-bottom:340px}
 .top p{color:var(--muted);font-size:.85rem}
 .icon-btn{min-width:48px;min-height:48px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;margin-left:-10px}
 .icon-btn.kanan{margin-left:0;margin-right:-10px;color:var(--primary)}
-/* Pinta AI */
+/* Lala AI */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;align-items:center;gap:6px;min-height:48px;padding:4px 16px 4px 6px;border-radius:999px;border:0;background:var(--sun);color:var(--sun-ink);font-weight:800;box-shadow:var(--lift)}
 .fab .m-badan{fill:var(--surface)}
 body.kp-open .fab{display:none}
@@ -498,7 +498,7 @@ var ILUS_BARANG = {'Tas sekolah':'tas','Botol minum':'botol','Buku gambar':'buku
 var ILUS_MISI = {B1:['tas',200],B2:['sepatu',140],B3:['jaket',265],J1:['mangga',35],J2:['donat',330],J3:['jeruk',25]};
 function ikonTile(nama, hue, cls){ return '<span class="ikon'+(cls?' '+cls:'')+'" style="--h:'+hue+'">'+(ILUS[nama]||'')+'</span>'; }
 
-/* Maskot "Pinta": tas belanja. Muncul hanya di sambutan, beranda, umpan balik, dan perayaan. */
+/* Maskot "Lala": tas belanja. Muncul hanya di sambutan, beranda, umpan balik, dan perayaan. */
 function maskot(mood, cls){
   var mata = mood==='hore' ? '<path d="M25 44q5-6 10 0M45 44q5-6 10 0" class="m-garis"/>'
            : (mood==='mikir' ? '<circle cx="32" cy="42" r="3.5" class="m-wajah"/><circle cx="52" cy="42" r="3.5" class="m-wajah"/>'
@@ -1071,7 +1071,7 @@ MODUL.M7 = {
   }
 };
 
-/* ================= Pasar Pintar: misi belanja & berjualan ================= */
+/* ================= Misi Pasar: misi belanja & berjualan ================= */
 var MISI = [
   {id:'B1', jenis:'belanja', level:1, judul:'Belanja Alat Sekolah', ringkas:'Uang Rp70.000, tas + 1 barang lain', anggaran:70000, wajib:'tas', min:2, pajak:0,
    misi:'Beli tas sekolah dan minimal 1 barang lain. Uangmu harus cukup.',
@@ -1357,7 +1357,7 @@ var pasang = { prompt:null, installed:false, ios:/iphone|ipad|ipod/i.test(naviga
 try{ pasang.installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true; }catch(e){}
 function pasangUI(){
   if(!window.PP_WEB || pasang.installed) return '';
-  if(pasang.prompt) return '<section class="card"><strong>Pasang Pasar Pintar di HP-mu</strong><p class="small muted">Setelah dipasang, aplikasi bisa dibuka dari layar utama tanpa internet.</p>'+btn('Pasang aplikasi','pasang')+'</section>';
+  if(pasang.prompt) return '<section class="card"><strong>Pasang Math Market di HP-mu</strong><p class="small muted">Setelah dipasang, aplikasi bisa dibuka dari layar utama tanpa internet.</p>'+btn('Pasang aplikasi','pasang')+'</section>';
   if(pasang.ios) return '<p class="note"><b>Pasang di iPhone:</b> buka di Safari, ketuk tombol Bagikan, lalu pilih <b>Tambahkan ke Layar Utama</b>.</p>';
   return '<p class="note"><b>Pasang di HP:</b> buka menu ⋮ di Chrome, lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</p>';
 }
@@ -1367,12 +1367,12 @@ function rOnboard(){
     '<label class="eyebrow" for="nama">Nama panggilan baru</label>'+
     '<input id="nama" class="input" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="'+esc(S.namaLama)+'"></section>'
   )+actionbar(btn('Batal','gantiNamaBatal',{cls:'secondary'})+btn('Simpan','mulaiNama'));
-  return header('Pasar Pintar','Belajar Aritmetika Sosial')+wrap(
-    '<section class="card">'+maskot('hore','besar loncat')+'<h2>Halo! Aku Pinta, teman belanjamu.</h2><p>Siapa nama panggilanmu?</p>'+
+  return header('Math Market','Belajar Aritmetika Sosial')+wrap(
+    '<section class="card">'+maskot('hore','besar loncat')+'<h2>Halo! Aku Lala, teman belanjamu.</h2><p>Siapa nama panggilanmu?</p>'+
     '<p class="muted">Nama ini hanya tersimpan di HP ini.</p>'+
     '<label class="eyebrow" for="nama">Nama panggilan</label>'+
     '<input id="nama" class="input" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Contoh: Rani"></section>'+
-    '<p class="note">Isi aplikasi: 8 modul Aritmetika Sosial (M0–M7), 7 Tantangan Literasi, dan 6 misi Pasar Pintar.</p>'
+    '<p class="note">Isi aplikasi: 8 modul Aritmetika Sosial (M0–M7), 7 Tantangan Literasi, dan 6 Misi Pasar.</p>'
   )+actionbar(btn('Lewati','lewatiNama',{cls:'secondary'})+btn('Mulai','mulaiNama'));
 }
 function modulBerikut(){
@@ -1387,7 +1387,7 @@ function rBeranda(){
   var pr = Math.round(selesai/URUTAN.length*100);
   var hero = '<section class="home-hero">'+maskot(k?'senang':'hore','hero melayang')+
     (k ? '<span class="eyebrow">Modul '+(URUTAN.indexOf(k)+1)+' dari '+URUTAN.length+'</span><h2>'+judul+'</h2><p>'+teks+'</p>'
-       : '<span class="eyebrow">Semua modul selesai</span><h2>Hebat! Kamu sudah menyelesaikan '+URUTAN.length+' modul.</h2><p>Ulangi modul mana pun atau coba Tantangan Literasi dan Pasar Pintar.</p>')+
+       : '<span class="eyebrow">Semua modul selesai</span><h2>Hebat! Kamu sudah menyelesaikan '+URUTAN.length+' modul.</h2><p>Ulangi modul mana pun atau coba Tantangan Literasi dan Misi Pasar.</p>')+
     '<div class="prog prog-hero" role="progressbar" aria-label="Modul selesai" aria-valuemin="0" aria-valuemax="'+URUTAN.length+'" aria-valuenow="'+selesai+'"><i style="width:'+pr+'%"></i></div>'+
     '<span class="small">'+selesai+' dari '+URUTAN.length+' modul selesai</span>'+
     (k ? btn(label,'bukaModul',{arg:k}) : btn('Lihat modul','go',{arg:'belajar'}))+'</section>';
@@ -1397,10 +1397,10 @@ function rBeranda(){
     hero+
     '<div class="grid2">'+
       '<button class="tile warna" style="--h:265" data-act="go" data-arg="literasi">'+ILUS.lup+'<strong>Tantangan Literasi</strong><span>'+Object.keys(S.stats.litDone).length+' dari '+LIT.length+' tantangan selesai</span></button>'+
-      '<button class="tile warna" style="--h:35" data-act="go" data-arg="pasar">'+ILUS.keranjang+'<strong>Pasar Pintar</strong><span>'+Object.keys(S.stats.pasarDone).length+' dari '+MISI.length+' misi belanja dan berjualan</span></button>'+
+      '<button class="tile warna" style="--h:35" data-act="go" data-arg="pasar">'+ILUS.keranjang+'<strong>Misi Pasar</strong><span>'+Object.keys(S.stats.pasarDone).length+' dari '+MISI.length+' misi belanja dan berjualan</span></button>'+
       '<button class="tile wide warna" style="--h:170" data-act="go" data-arg="rapor">'+ILUS.piala+'<div><strong>Rapor Saya</strong><br><span>'+S.stats.benar+' dari '+S.stats.dijawab+' soal benar</span></div></button>'+
     '</div>'+
-    pasangUI()+'<p class="note">Prototipe v0.7. Progres hanya tersimpan di HP ini.</p>'
+    pasangUI()+'<p class="note">Prototipe v0.9. Progres hanya tersimpan di HP ini.</p>'
   )+nav();
 }
 
@@ -1612,7 +1612,7 @@ function rLiterasi(){
     wrap(siklus+body)+actionbar(act)+ov;
 }
 
-/* ================= Layar: Pasar Pintar ================= */
+/* ================= Layar: Misi Pasar ================= */
 function rPasar(){
   var P = S.pasar, Mi = misiById(P.id);
   if(!S.pasarOpen || !Mi){
@@ -1622,7 +1622,7 @@ function rPasar(){
         return '<button class="mod'+(done?' done':'')+'" data-act="bukaMisi" data-arg="'+x.id+'">'+ikonTile(ILUS_MISI[x.id][0],ILUS_MISI[x.id][1])+'<span class="tx"><span class="eyebrow">Level '+x.level+'</span><strong>'+x.judul+'</strong><span>'+(done?'Selesai · ':'')+x.ringkas+'</span></span>'+I.next+'</button>';
       }).join('')+'</div>';
     };
-    return header('Pasar Pintar','Misi belanja dan berjualan')+wrap(
+    return header('Misi Pasar','Belanja dan berjualan')+wrap(
       kel('belanja','Misi belanja','Pilih barang sesuai uangmu, lalu hitung di kasir.')+
       kel('jual','Misi berjualan','Hitung modal, harga jual, dan untung daganganmu.')
     )+nav();
@@ -1907,7 +1907,7 @@ var ACT = {
   litPikir:function(){ S.lit.pikir=true; },
   litUlang:function(){ S.lit=newLit(S.lit.id); clearFields(); window.scrollTo(0,0); },
 
-  /* ----- Pasar Pintar ----- */
+  /* ----- Misi Pasar ----- */
   bukaMisi:function(id){ if(S.aiU) S.aiU.buka=false; if(S.pasar.id!==id || S.pasar.step==='hasil') S.pasar=newPasar(id); S.pasarOpen=true; clearFields(); if(S.route!=='pasar') go('pasar'); window.scrollTo(0,0); },
   tutupMisi:function(){ S.pasarOpen=false; S.active=null; },
   barang:function(a){ var k=S.pasar.keranjang, i=k.indexOf(a); if(i>-1) k.splice(i,1); else k.push(a); S.pasar.fb=null; },
@@ -2142,20 +2142,20 @@ function saklarRow(id, label, on, act){
   return '<div class="dk-row"><span id="'+id+'">'+label+'</span><button class="saklar" role="switch" aria-labelledby="'+id+'" aria-checked="'+(on?'true':'false')+'" data-act="'+act+'"><span></span></button></div>';
 }
 
-/* ================= Pinta AI: Tanya Pinta & Jelaskan kesalahanku ================= */
+/* ================= Lala AI: Tanya Lala & Jelaskan kesalahanku ================= */
 /* Hanya aktif di versi web (GitHub Pages) dan jika AI_URL sudah diisi. Tidak ada nama/kode siswa yang dikirim. */
 function aiTersedia(){ return !!AI_URL && !!window.PP_WEB; }
 function aiBaru(sisa){ return {buka:false, pesan:[], memuat:false, galat:null, sisa:sisa||5, draf:''}; }
 var TANYA_CEPAT = ['Aku bingung mulai dari mana', 'Rumus apa yang dipakai?', 'Apakah isianku sudah benar?'];
-/* Tanya Pinta dari beranda: tanya materi secara umum, tanpa soal tertentu */
+/* Tanya Lala dari beranda: tanya materi secara umum, tanpa soal tertentu */
 var TANYA_UMUM = ['Apa bedanya untung dan rugi?', 'Bagaimana cara menghitung diskon?', 'Apa itu bruto, neto, dan tara?'];
 var KONTEKS_UMUM = {modul:'Umum (siswa belum mengerjakan soal tertentu)', soal:'Siswa bertanya tentang materi Aritmetika Sosial kelas VII: untung, rugi, persentase, diskon, pajak/PPN, bruto-neto-tara, bunga tunggal. Jelaskan konsepnya dengan contoh sederhana, lalu ajak siswa mencoba.'};
-/* Sedang mengerjakan soal latihan (belum selesai)? Di sini Pinta menjawab tentang soal itu. */
+/* Sedang mengerjakan soal latihan (belum selesai)? Di sini Lala menjawab tentang soal itu. */
 function diSoalLatihan(){
   var m = (S.route==='belajar' && S.mOpen && S.cur) ? M() : null;
   return !!(m && m.tahap==='latihan' && m.step!=='hasil' && S.ai);
 }
-/* Obrolan yang dipakai tombol Tanya Pinta: obrolan soal (saat latihan) atau obrolan umum (layar lain) */
+/* Obrolan yang dipakai tombol Tanya Lala: obrolan soal (saat latihan) atau obrolan umum (layar lain) */
 function aiSekarang(){
   if(diSoalLatihan()) return S.ai;
   if(!S.aiU) S.aiU = aiBaru(10);
@@ -2187,7 +2187,7 @@ function konteksSoal(){
   };
 }
 function aiKirim(jenis, pertanyaan, riwayat, selesai, umum){
-  if(navigator.onLine===false){ selesai({galat:'Pinta butuh internet untuk menjawab. Periksa koneksimu.'}); return; }
+  if(navigator.onLine===false){ selesai({galat:'Lala butuh internet untuk menjawab. Periksa koneksimu.'}); return; }
   var s = umum ? null : M().soal[M().i];
   var body = { jenis:jenis, konteks: umum ? KONTEKS_UMUM : konteksSoal(), pertanyaan:pertanyaan||'',
     riwayat:(riwayat||[]).slice(-4).map(function(p){ return {peran:p.dari==='siswa'?'user':'assistant', isi:p.teks}; }),
@@ -2196,8 +2196,8 @@ function aiKirim(jenis, pertanyaan, riwayat, selesai, umum){
   var waktu = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 55000);   // model cadangan bisa butuh waktu lebih lama
   fetch(AI_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined})
     .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }, function(){ return {ok:false, j:{}}; }); })
-    .then(function(x){ clearTimeout(waktu); selesai(x.ok && x.j.jawab ? {teks:x.j.jawab} : {galat:(x.j && x.j.galat) || 'Pinta belum bisa menjawab. Coba lagi.'}); })
-    .catch(function(){ clearTimeout(waktu); selesai({galat:'Pinta tidak bisa dihubungi. Coba lagi sebentar lagi.'}); });
+    .then(function(x){ clearTimeout(waktu); selesai(x.ok && x.j.jawab ? {teks:x.j.jawab} : {galat:(x.j && x.j.galat) || 'Lala belum bisa menjawab. Coba lagi.'}); })
+    .catch(function(){ clearTimeout(waktu); selesai({galat:'Lala tidak bisa dihubungi. Coba lagi sebentar lagi.'}); });
 }
 function tanyaAI(q){
   var ai = aiSekarang(), umum = (ai===S.aiU);
@@ -2210,8 +2210,8 @@ function tanyaAI(q){
     if(ai===aiSekarang()){ render(); var ob = document.querySelector('.obrolan'); if(ob) ob.scrollTop = ob.scrollHeight; }
   }, umum);
 }
-/* Tombol Tanya Pinta selalu ada di kanan bawah, di atas menu navigasi */
-/* Saat mengerjakan Tantangan Literasi atau misi Pasar Pintar, Pinta tidak tersedia agar hasilnya murni kemampuan siswa */
+/* Tombol Tanya Lala selalu ada di kanan bawah, di atas menu navigasi */
+/* Saat mengerjakan Tantangan Literasi atau Misi Pasar, Lala tidak tersedia agar hasilnya murni kemampuan siswa */
 function sedangDinilai(){
   return (S.route==='literasi' && S.litOpen && !!litById(S.lit.id)) || (S.route==='pasar' && S.pasarOpen && !!misiById(S.pasar.id));
 }
@@ -2219,21 +2219,21 @@ function fabAI(){
   if(!aiTersedia() || S.nama===null || S.keluarBuka || sedangDinilai()) return '';
   var ai = aiSekarang();
   if(ai.buka) return lembarAI(ai, ai===S.aiU);
-  var label = ai===S.ai ? 'Tanya Pinta tentang soal ini' : 'Tanya Pinta tentang materi';
-  return '<button class="fab" data-act="aiBuka" aria-haspopup="dialog" aria-label="'+label+'">'+maskot('senang','mini')+'Tanya Pinta</button>';
+  var label = ai===S.ai ? 'Tanya Lala tentang soal ini' : 'Tanya Lala tentang materi';
+  return '<button class="fab" data-act="aiBuka" aria-haspopup="dialog" aria-label="'+label+'">'+maskot('senang','mini')+'Tanya Lala</button>';
 }
 function lembarAI(ai, umum){
   var cepat = umum ? TANYA_UMUM : TANYA_CEPAT;
-  var sapa = umum ? 'Halo! Aku Pinta. Tanyakan materi untung, rugi, diskon, pajak, bruto-neto-tara, atau bunga. Aku jelaskan dengan contoh, lalu kamu coba sendiri, ya.'
+  var sapa = umum ? 'Halo! Aku Lala. Tanyakan materi untung, rugi, diskon, pajak, bruto-neto-tara, atau bunga. Aku jelaskan dengan contoh, lalu kamu coba sendiri, ya.'
                   : 'Halo! Aku bisa memberi petunjuk, tapi tidak memberi jawabannya. Mau tanya apa?';
   var obrolan = (ai.pesan.length ? '' : '<p class="gelembung pinta">'+sapa+'</p>')+
     ai.pesan.map(function(p){ return '<p class="gelembung '+(p.dari==='siswa'?'siswa':'pinta')+'">'+(p.dari==='siswa'?esc(p.teks):fmtAI(p.teks))+'</p>'; }).join('')+
-    (ai.memuat ? '<p class="gelembung pinta memuat">Pinta sedang berpikir…</p>' : '')+
+    (ai.memuat ? '<p class="gelembung pinta memuat">Lala sedang berpikir…</p>' : '')+
     (ai.galat ? '<p class="small ai-galat">'+esc(ai.galat)+'</p>' : '');
   var habis = ai.sisa<=0;
   return '<div class="lembar-latar" data-act="aiTutup"></div>'+
-    '<section class="lembar" role="dialog" aria-label="Tanya Pinta">'+
-      '<div class="lembar-kepala">'+maskot('senang','mini')+'<div><b>Tanya Pinta</b><br><span class="small muted">Sisa '+ai.sisa+' pertanyaan'+(umum?'':' untuk soal ini')+'</span></div>'+
+    '<section class="lembar" role="dialog" aria-label="Tanya Lala">'+
+      '<div class="lembar-kepala">'+maskot('senang','mini')+'<div><b>Tanya Lala</b><br><span class="small muted">Sisa '+ai.sisa+' pertanyaan'+(umum?'':' untuk soal ini')+'</span></div>'+
         '<button class="icon-btn" data-act="aiTutup" aria-label="Tutup">'+I.back.replace('M15 5l-7 7 7 7','M6 6l12 12M18 6L6 18')+'</button></div>'+
       '<div class="obrolan" aria-live="polite">'+obrolan+'</div>'+
       (habis ? '<p class="small muted">'+(umum ? 'Pertanyaan sudah habis. Yuk lanjut belajar di menu Belajar!' : 'Pertanyaan untuk soal ini sudah habis. Coba pakai tombol Petunjuk, ya.')+'</p>' :
@@ -2258,8 +2258,8 @@ function lembarKeluar(){
 function aiJelasCard(m){
   if(!aiTersedia() || m.ok!==false) return '';
   var j = m.aiJelas, isi;
-  if(!j) isi = '<p class="small muted">Pinta bisa menjelaskan di langkah mana kamu keliru.</p>'+btn('Jelaskan kesalahanku','jelaskanSalah',{cls:'secondary'});
-  else if(j.memuat) isi = '<p class="muted memuat">Pinta sedang memeriksa jawabanmu…</p>';
+  if(!j) isi = '<p class="small muted">Lala bisa menjelaskan di langkah mana kamu keliru.</p>'+btn('Jelaskan kesalahanku','jelaskanSalah',{cls:'secondary'});
+  else if(j.memuat) isi = '<p class="muted memuat">Lala sedang memeriksa jawabanmu…</p>';
   else if(j.teks) isi = '<p>'+fmtAI(j.teks)+'</p>';
   else isi = '<p class="small ai-galat">'+esc(j.galat)+'</p>'+btn('Coba lagi','jelaskanSalah',{cls:'secondary'});
   return '<section class="card"><div class="judul-ikon">'+maskot(j && j.teks ? 'senang' : 'mikir','mini')+'<b>Kenapa jawabanku salah?</b></div>'+isi+'</section>';

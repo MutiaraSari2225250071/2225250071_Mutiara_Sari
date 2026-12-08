@@ -82,7 +82,7 @@ Roadmap ini disusun mengikuti model pengembangan **ADDIE** (*Analysis, Design, D
 - [ ] Tabel `jawabanLiterasi` + ekspor CSV
 - [ ] Rapor Literasi (F-67)
 
-### Milestone 5: Pasar Pintar (± 2–3 minggu)
+### Milestone 5: Misi Pasar (± 2–3 minggu)
 - [ ] Simulasi Belanja Level 1–3 (F-30, F-32)
 - [ ] Simulasi Berjualan Level 1–3 (F-31)
 - [ ] Skenario: warung buah, toko alat tulis, minimarket, kantin (F-33)

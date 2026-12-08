@@ -254,7 +254,7 @@ streamlit run dasbor/app.py  # opsional
 
 ## 7b. Perantara AI (sudah dibuat)
 
-Fitur Pinta AI memakai **Google Apps Script** (`ai-proxy/Code.gs`, JavaScript) sebagai perantara ke API Google Gemini. Skrip ini menyimpan API key di Script Properties, memegang aturan AI, membatasi jumlah permintaan, serta menyembunyikan jawaban akhir. Rincian ada di [14-integrasi-ai.md](14-integrasi-ai.md). Perantara hanya meneruskan permintaan AI dan tidak menyimpan data siswa.
+Fitur Lala AI memakai **Google Apps Script** (`ai-proxy/Code.gs`, JavaScript) sebagai perantara ke API Google Gemini. Skrip ini menyimpan API key di Script Properties, memegang aturan AI, membatasi jumlah permintaan, serta menyembunyikan jawaban akhir. Rincian ada di [14-integrasi-ai.md](14-integrasi-ai.md). Perantara hanya meneruskan permintaan AI dan tidak menyimpan data siswa.
 
 ## 8. Rencana Versi 2
 

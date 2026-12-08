@@ -1,7 +1,7 @@
-# Menjalankan uji otomatis aplikasi Pasar Pintar di Microsoft Edge (tanpa jendela).
+# Menjalankan uji otomatis aplikasi Math Market di Microsoft Edge (tanpa jendela).
 # Cara pakai (dari folder prototipe):  powershell -ExecutionPolicy Bypass -File uji\jalankan-uji.ps1
 # Uji memakai web\index.html. Jalankan build-web.ps1 lebih dulu jika pasar-pintar.html diubah.
-# AI tidak benar-benar dihubungi: jawaban Pinta ditiru oleh skrip uji.
+# AI tidak benar-benar dihubungi: jawaban Lala ditiru oleh skrip uji.
 $ErrorActionPreference = 'Stop'
 $enc = New-Object System.Text.UTF8Encoding($false)
 $akar = Split-Path -Parent $PSScriptRoot
@@ -32,7 +32,7 @@ function Invoke-Uji($berkas, $nama) {
 }
 
 $semuaLulus = $true
-foreach ($u in @(@('uji-aplikasi.js', 'aplikasi', 'Seluruh aplikasi'), @('uji-ai-latihan.js', 'ai-latihan', 'Pinta AI di soal latihan'), @('uji-ai-beranda.js', 'ai-beranda', 'Pinta AI di beranda'), @('uji-keluar.js', 'keluar', 'Keluar / ganti nama'))) {
+foreach ($u in @(@('uji-aplikasi.js', 'aplikasi', 'Seluruh aplikasi'), @('uji-ai-latihan.js', 'ai-latihan', 'Lala AI di soal latihan'), @('uji-ai-beranda.js', 'ai-beranda', 'Lala AI di beranda'), @('uji-keluar.js', 'keluar', 'Keluar / ganti nama'))) {
   $hasil = Invoke-Uji $u[0] $u[1]
   Write-Output ("=== " + $u[2] + ": " + $hasil[0] + " (" + ($hasil.Count - 1) + " baris)")
   $hasil | Select-Object -Skip 1 | Where-Object { $_ -match 'GAGAL' } | ForEach-Object { Write-Output "    $_" }

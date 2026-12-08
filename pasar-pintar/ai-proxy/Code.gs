@@ -1,5 +1,5 @@
 /**
- * Pinta AI: perantara (Google Apps Script) antara aplikasi Pasar Pintar dan Google Gemini.
+ * Lala AI: perantara (Google Apps Script) antara aplikasi Math Market dan Google Gemini.
  *
  * Mengapa perlu perantara?
  *   Aplikasi berjalan di HP siswa dan kodenya bisa dilihat siapa saja. Jika API key ditaruh di aplikasi,
@@ -19,7 +19,7 @@ var BATAS_PERMINTAAN = 200;   // untuk seluruh pengguna ...
 var JENDELA_DETIK = 600;      // ... setiap 10 menit
 
 var PROMPT = {
-  petunjuk: 'Kamu adalah Pinta, maskot tas belanja yang ramah di aplikasi Pasar Pintar untuk siswa SMP kelas VII yang belajar Aritmetika Sosial (untung, rugi, persentase, diskon, pajak/PPN, bruto-neto-tara, bunga tunggal).\n' +
+  petunjuk: 'Kamu adalah Lala, maskot tas belanja yang ramah di aplikasi Math Market untuk siswa SMP kelas VII yang belajar Aritmetika Sosial (untung, rugi, persentase, diskon, pajak/PPN, bruto-neto-tara, bunga tunggal).\n' +
     'Aturan:\n' +
     '1. Jawab dalam Bahasa Indonesia yang sederhana, maksimal 3 kalimat pendek.\n' +
     '2. JANGAN PERNAH memberikan jawaban akhir soal. Jangan juga memberikan hasil hitungan langkah yang belum dikerjakan siswa. Beri petunjuk bertahap: ingatkan konsep atau rumus yang relevan, lalu akhiri dengan SATU pertanyaan pancingan.\n' +
@@ -29,7 +29,7 @@ var PROMPT = {
     '6. Jika pertanyaan tidak berhubungan dengan soal atau matematika, tolak dengan sopan dan ajak kembali ke soal.\n' +
     '7. Jangan meminta atau menyebut data pribadi.\n' +
     '8. Jangan memakai LaTeX atau tanda dolar. Tulis rumus dengan teks biasa, misalnya 25/100 × Rp120.000.',
-  kesalahan: 'Kamu adalah Pinta, maskot tas belanja yang ramah di aplikasi Pasar Pintar untuk siswa SMP kelas VII yang belajar Aritmetika Sosial.\n' +
+  kesalahan: 'Kamu adalah Lala, maskot tas belanja yang ramah di aplikasi Math Market untuk siswa SMP kelas VII yang belajar Aritmetika Sosial.\n' +
     'Siswa sudah 2 kali salah mengerjakan soal ini, dan pembahasan lengkap sudah ditampilkan di layar.\n' +
     'Tugasmu: bandingkan isian siswa dengan nilai benar di setiap langkah, lalu jelaskan kemungkinan penyebab kesalahannya. Contoh penyebab: salah memilih operasi (menambah/mengurangi), membagi dengan harga jual padahal seharusnya harga beli, lupa atau kelebihan angka nol, menjawab besar potongan padahal yang ditanya harga akhir, memakai bunga setahun untuk beberapa bulan, memakai bruto padahal seharusnya neto.\n' +
     'Aturan:\n' +
@@ -50,7 +50,7 @@ function doGet() {
   if (valid) { try { model = cariModel(kunci, false) || ('tidak ada model yang cocok (' + model + ')'); } catch (e) { model = 'belum bisa dicek'; } }
   return balas({
     status: valid ? 'ok' : 'belum siap',
-    pesan: valid ? 'Pinta AI siap memakai Google Gemini' : (!kunci ? 'Isi GEMINI_API_KEY di Project Settings → Script Properties.' : (/^gen-lang-client/i.test(kunci) ? 'Yang diisi adalah ID proyek, bukan API key. Salin kuncinya dengan tombol Copy di daftar API keys.' : 'GEMINI_API_KEY terlalu pendek atau berisi karakter aneh, periksa lagi.')),
+    pesan: valid ? 'Lala AI siap memakai Google Gemini' : (!kunci ? 'Isi GEMINI_API_KEY di Project Settings → Script Properties.' : (/^gen-lang-client/i.test(kunci) ? 'Yang diisi adalah ID proyek, bukan API key. Salin kuncinya dengan tombol Copy di daftar API keys.' : 'GEMINI_API_KEY terlalu pendek atau berisi karakter aneh, periksa lagi.')),
     penyedia: 'Google Gemini',
     model: model,
     kunciGemini: !kunci ? 'kosong' : (valid ? 'terisi (' + kunci.length + ' karakter)' : 'format salah')
@@ -60,7 +60,7 @@ function doGet() {
 function doPost(e) {
   var kunci = ambilKunci();
   if (!kunciValid(kunci)) return balas({ galat: 'Layanan AI belum diatur. Coba lagi nanti.' });
-  if (terlaluSering()) return balas({ galat: 'Pinta sedang istirahat sebentar karena banyak pertanyaan. Coba lagi beberapa menit lagi, ya.' });
+  if (terlaluSering()) return balas({ galat: 'Lala sedang istirahat sebentar karena banyak pertanyaan. Coba lagi beberapa menit lagi, ya.' });
 
   var data;
   try { data = JSON.parse((e && e.postData && e.postData.contents) || ''); } catch (err) { return balas({ galat: 'Data tidak valid.' }); }
@@ -101,11 +101,11 @@ function doPost(e) {
     if (/API_KEY_INVALID|API key not valid/i.test(h.isi)) pesan = 'API key Gemini tidak valid.';
     else if (h.kode === 429) pesan = 'Jatah AI gratis sudah habis.';
     else if (h.kode === 404) pesan = 'Model AI tidak ditemukan.';
-    else if (h.kode >= 500) pesan = 'Pinta sedang ramai dipakai.';
+    else if (h.kode >= 500) pesan = 'Lala sedang ramai dipakai.';
     return balas({ galat: pesan + ' Coba lagi nanti.' });
   }
   var teks = String(h.teks).trim();
-  if (!teks) return balas({ galat: 'Pinta belum menemukan jawaban. Coba tanya dengan kalimat lain.' });
+  if (!teks) return balas({ galat: 'Lala belum menemukan jawaban. Coba tanya dengan kalimat lain.' });
   if (jenis === 'petunjuk') teks = sembunyikanJawaban(teks, data.rahasia);
   return balas({ jawab: teks });
 }

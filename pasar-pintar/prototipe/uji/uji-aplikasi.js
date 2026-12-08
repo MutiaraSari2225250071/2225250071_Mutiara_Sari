@@ -123,7 +123,7 @@ async function literasi(T, cobaSalah){
   if(!q('.fb.ok')) F(T.id+' langkah 4 ditolak'); else { cl('litPikir'); L('Literasi '+T.id+' ('+T.modul+') "'+T.judul+'" selesai'); }
 }
 
-/* ---------- 4. Pasar Pintar ---------- */
+/* ---------- 4. Misi Pasar ---------- */
 function himpunan(Mi){
   var lain = Mi.barang.filter(function(b){return b.id!==Mi.wajib;}), hasil=[];
   for(var mask=1; mask<(1<<lain.length); mask++){

@@ -1,4 +1,4 @@
-# PRD — Pasar Pintar: Aplikasi Belajar Aritmetika Sosial Berbasis Teori Beban Kognitif untuk Menumbuhkembangkan Literasi Matematika
+# PRD — Math Market: Aplikasi Belajar Aritmetika Sosial Berbasis Teori Beban Kognitif untuk Menumbuhkembangkan Literasi Matematika
 
 | Atribut | Nilai |
 |---|---|
@@ -118,7 +118,7 @@ Prioritas memakai metode MoSCoW: **M** = Must (wajib), **S** = Should (sebaiknya
 | F-23 | **Soal Kembar**: setelah pembahasan, muncul soal dengan konteks berbeda tetapi cara penyelesaian sama | S | GL05, EL01 |
 | F-24 | **Jelaskan ke Teman**: siswa menyusun urutan langkah penyelesaian (drag & drop) atau memilih alasan, seolah menjelaskan ke teman | S | GL04 |
 
-### 6.4 Mode Simulasi: Pasar Pintar
+### 6.4 Mode Simulasi: Misi Pasar
 
 | ID | Kebutuhan | Prioritas | Dasar |
 |---|---|---|---|
@@ -151,22 +151,22 @@ Kerangka dan contoh lengkap ada di [docs/10-literasi-matematika.md](docs/10-lite
 | F-62 | **Mana Lebih Hemat?**: membandingkan dua penawaran atau lebih (diskon vs beli 2 gratis 1, kemasan besar vs kecil, ongkir vs gratis ongkir) lalu memutuskan dengan alasan | M | DS04, T6 |
 | F-63 | **Detektif Promo**: menilai klaim benar/keliru (misalnya "diskon 50% + 20% = 70%") beserta alasannya | S | GL02, T6 |
 | F-64 | **Beri Alasan** bertahap: memilih alasan → melengkapi kalimat alasan → menulis alasan singkat | M | GL04 |
-| F-65 | **Misi Literasi** di Pasar Pintar dengan keputusan terbuka (Misi Anggaran, Misi Pedagang, Misi Koperasi) | S | GL01, DS04 |
+| F-65 | **Misi Literasi** di Misi Pasar dengan keputusan terbuka (Misi Anggaran, Misi Pedagang, Misi Koperasi) | S | GL01, DS04 |
 | F-66 | Setiap soal diberi tag **proses** (merumuskan/menerapkan/menafsirkan), **level kognitif** AKM (pemahaman/penerapan/penalaran), dan **konteks** (personal/sosial budaya/saintifik) | M | Penelitian |
 | F-67 | **Rapor Literasi**: kekuatan per proses dalam bahasa sederhana, tanpa perbandingan antarsiswa | S | T6 |
 | F-68 | Pengayaan literasi finansial ringan (uang jajan, menabung, kebutuhan vs keinginan) | C | — |
 
 **Aturan penting:** soal literasi baru muncul setelah siswa menyelesaikan Latihan Mandiri suatu modul, dan kerumitan stimulus naik bertahap. Tujuannya agar literasi tidak menambah beban kognitif berlebih pada pemula (lihat docs/10 bagian 3).
 
-### 6.6b Asisten AI (Pinta AI, Google Gemini)
+### 6.6b Asisten AI (Lala AI, Google Gemini)
 
 Rincian, arsitektur, privasi, dan panduan pemasangan ada di [docs/14-integrasi-ai.md](docs/14-integrasi-ai.md).
 
 | ID | Kebutuhan | Prioritas | Dasar |
 |---|---|---|---|
-| F-70 | **Tanya Pinta**: petunjuk bertahap dari AI di layar soal, tanpa memberi jawaban akhir, maks. 5 pertanyaan per soal | S | GL03, IL05 |
+| F-70 | **Tanya Lala**: petunjuk bertahap dari AI di layar soal, tanpa memberi jawaban akhir, maks. 5 pertanyaan per soal | S | GL03, IL05 |
 | F-71 | **Jelaskan kesalahanku**: setelah 2 kali salah, AI menjelaskan langkah yang keliru dan penyebabnya | S | IL02, F-22 |
-| F-72 | **Tombol Tanya Pinta selalu ada**: tombol mengambang di kanan bawah (di atas menu navigasi) pada semua layar, kecuali saat mengerjakan Tantangan Literasi dan misi Pasar Pintar (agar hasilnya murni kemampuan siswa). Saat soal latihan menjawab tentang soal itu (F-70); di layar lain menjawab materi secara umum, maksimal 10 pertanyaan per sesi | S | GL03, F-70 |
+| F-72 | **Tombol Tanya Lala selalu ada**: tombol mengambang di kanan bawah (di atas menu navigasi) pada semua layar, kecuali saat mengerjakan Tantangan Literasi dan Misi Pasar (agar hasilnya murni kemampuan siswa). Saat soal latihan menjawab tentang soal itu (F-70); di layar lain menjawab materi secara umum, maksimal 10 pertanyaan per sesi | S | GL03, F-70 |
 | F-73 | **Keluar / ganti nama**: tombol di kanan atas beranda dan kartu Akun di Rapor. Pilihan: ganti nama (progres tetap) atau keluar sebagai siswa baru (progres di HP dihapus, dengan peringatan) | S | F-01 |
 | NF-15 | API key hanya di Script Properties Google Apps Script (perantara). Tidak ada identitas siswa yang dikirim ke AI. Fitur AI opsional dan aplikasi tetap berjalan tanpa AI/internet | M | NF-08 |
 
@@ -219,7 +219,7 @@ Buka aplikasi
             │                → Latihan (Pemecah Soal → Pilih Operasi → Hitung → Cek Kewajaran → Pembahasan)
             │                → Tantangan Literasi (Stimulus → Pahami → Ubah → Hitung → Cek & Putuskan → Beri Alasan)
             │                → Skala Usaha (Paas) → Ringkasan modul
-            ├─ Mode Pasar Pintar → Pilih skenario (Belanja / Berjualan / Misi Literasi) → Selesaikan misi → Struk → Skor
+            ├─ Mode Misi Pasar → Pilih skenario (Belanja / Berjualan / Misi Literasi) → Selesaikan misi → Struk → Skor
             └─ Rapor Saya → Progres modul + Rapor Literasi → Ekspor data (khusus peneliti, dilindungi PIN)
 ```
 

@@ -83,7 +83,7 @@
 | EL02 | *Spatial contiguity* | Soal dan kotak jawaban selalu dalam satu layar (pencegahan) | NF, docs/04 |
 | EL03 | Menghapus beban ekstrinsik | Semua ilustrasi SVG | NF-06 |
 | EL04 | *Worked example* tambahan | Modul untung–rugi diberi lebih banyak contoh lengkap dan langkah | M1–M3 |
-| GL01, DS01, DS04 | Konteks bermakna (germane) | Mode Pasar Pintar (simulasi belanja dan berjualan dengan anggaran) | F-30–F-33 |
+| GL01, DS01, DS04 | Konteks bermakna (germane) | Mode Misi Pasar (simulasi belanja dan berjualan dengan anggaran) | F-30–F-33 |
 | GL02 | Metakognisi | Langkah Cek Kewajaran | F-16 |
 | GL03 | *Worked example*; umpan balik | Pembahasan bertahap setelah menjawab | F-21 |
 | GL04 | *Self-explanation* | Fitur Jelaskan ke Teman (menyusun langkah) | F-24 |

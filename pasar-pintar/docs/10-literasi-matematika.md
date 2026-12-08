@@ -130,7 +130,7 @@ Siswa menilai apakah suatu pernyataan **benar atau keliru** dan memilih alasanny
 - Level menengah: **melengkapi kalimat alasan** ("Toko A lebih hemat karena ... lebih kecil dari ...")
 - Level lanjut: **menulis alasan singkat** (maksimal 2 kalimat). Di versi 1 alasan ini tidak dinilai otomatis; siswa menilai sendiri dengan contoh alasan yang baik, dan peneliti/guru dapat menilainya dari data ekspor memakai rubrik di docs/08
 
-### 4.5 Misi Literasi di Pasar Pintar (F-65)
+### 4.5 Misi Literasi di Misi Pasar (F-65)
 
 Simulasi diperluas dengan keputusan terbuka:
 - **Misi Anggaran**: "Uangmu Rp50.000 untuk perlengkapan sekolah. Beli sebanyak mungkin barang wajib dan sisakan minimal Rp5.000." (merancang strategi)

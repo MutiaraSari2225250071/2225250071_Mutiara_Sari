@@ -4,7 +4,7 @@ Panduan untuk Claude Code (dan asisten AI lain) saat bekerja di repositori ini. 
 
 ## Tentang Proyek
 
-**Pasar Pintar** adalah aplikasi belajar Aritmetika Sosial untuk siswa SMP kelas VII. Desainnya mengikuti **Teori Beban Kognitif (CLT)**, disusun dari wawancara siswa, dan bertujuan **menumbuhkembangkan literasi matematika** (merumuskan, menerapkan, menafsirkan; kerangka PISA/AKM).
+**Math Market** adalah aplikasi belajar Aritmetika Sosial untuk siswa SMP kelas VII. Desainnya mengikuti **Teori Beban Kognitif (CLT)**, disusun dari wawancara siswa, dan bertujuan **menumbuhkembangkan literasi matematika** (merumuskan, menerapkan, menafsirkan; kerangka PISA/AKM).
 
 Aplikasi **dibuka di browser** dan **dipasang tanpa Play Store/App Store**: sebagai PWA dari browser, atau sebagai APK Android yang diunduh langsung.
 
@@ -43,7 +43,7 @@ Pemilik proyek adalah mahasiswa S1 Pendidikan Matematika yang **masih belajar pe
 | PWA, APK, hosting, QR code? | [docs/11-distribusi-dan-instalasi.md](docs/11-distribusi-dan-instalasi.md) |
 | Analisis statistik Python? | [docs/12-analisis-data-python.md](docs/12-analisis-data-python.md) |
 | Agar berjalan baik di smartphone? | [docs/13-optimasi-smartphone.md](docs/13-optimasi-smartphone.md) |
-| Fitur AI (Tanya Pinta, Gemini)? | [docs/14-integrasi-ai.md](docs/14-integrasi-ai.md) |
+| Fitur AI (Tanya Lala, Gemini)? | [docs/14-integrasi-ai.md](docs/14-integrasi-ai.md) |
 
 Jika permintaan pengguna bertentangan dengan dokumen-dokumen ini, tanyakan dulu sebelum mengerjakan.
 
@@ -88,7 +88,7 @@ app/                          # JavaScript – aplikasi siswa
     features/
       belajar/                # Mode Belajar
       literasi/               # Tantangan Literasi + stimulus/
-      simulasi/               # Pasar Pintar
+      simulasi/               # Misi Pasar
       rapor/                  # progres + ekspor CSV
       pasang/                 # tombol pasang PWA + halaman unduh APK
       onboarding/  pengaturan/  beranda/
@@ -178,7 +178,7 @@ Detail lengkap di docs/13. Ringkasnya:
 
 - Jangan menambah pengumpulan data pribadi (email, nomor HP, foto, lokasi).
 - Jangan menambah analitik pihak ketiga, iklan, atau SDK pelacak.
-- Aplikasi tidak mengirim data ke internet, **kecuali fitur Pinta AI** (docs/14): hanya konteks soal dan pertanyaan siswa yang dikirim ke perantara (Vercel `api/pinta` atau Google Apps Script, lalu ke Gemini), **tanpa nama/kode siswa**. Data penelitian berpindah ke peneliti hanya lewat ekspor CSV manual.
+- Aplikasi tidak mengirim data ke internet, **kecuali fitur Lala AI** (docs/14): hanya konteks soal dan pertanyaan siswa yang dikirim ke perantara (Vercel `api/pinta` atau Google Apps Script, lalu ke Gemini), **tanpa nama/kode siswa**. Data penelitian berpindah ke peneliti hanya lewat ekspor CSV manual.
 - **API key AI tidak boleh ada di aplikasi, di repositori, atau di chat.** API key hanya disimpan di Script Properties Google Apps Script (`ai-proxy/Code.gs`) dan di Environment Variables Vercel (`prototipe/web/api/pinta.js`). Aturan AI (system prompt) hanya diubah di kedua perantara itu, dan keduanya harus sama.
 - Fitur AI wajib bisa gagal dengan aman: jika `AI_URL` kosong, sedang offline, atau perantara galat, aplikasi tetap berjalan normal.
 - Jangan pernah meng-commit `analisis/data/mentah/`, `analisis/data/olahan/`, `analisis/hasil/`, atau file *keystore* APK.

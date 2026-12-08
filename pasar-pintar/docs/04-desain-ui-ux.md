@@ -55,7 +55,7 @@ Onboarding ─► Beranda ─┬─► Daftar Modul ─► Modul ─┬─► Ka
                        │                          ├─► Jelaskan ke Teman
                        │                          ├─► Tantangan Literasi (L1–L3)
                        │                          └─► Skala Usaha ─► Ringkasan
-                       ├─► Pasar Pintar ─► Pilih Skenario ─► Misi ─► Struk ─► Skor
+                       ├─► Misi Pasar ─► Pilih Skenario ─► Misi ─► Struk ─► Skor
                        ├─► Rapor Saya ─► (PIN) Ekspor Data
                        ├─► Pasang Aplikasi (/pasang: tombol PWA, unduh APK, panduan iOS)
                        └─► Pengaturan
@@ -160,7 +160,7 @@ Kolom angka otomatis menampilkan pemisah ribuan saat diketik (`90000` → `90.00
 └────────────────────────────┘
 ```
 
-### 4.6 Pasar Pintar — Simulasi Belanja
+### 4.6 Misi Pasar — Simulasi Belanja
 
 ```
 ┌────────────────────────────┐
@@ -281,10 +281,10 @@ Tujuannya membuat aplikasi lebih menarik **tanpa menambah beban ekstrinsik** (DS
 
 | Unsur | Aturan |
 |---|---|
-| Ilustrasi | Hanya gambar yang berhubungan dengan isi: ikon tiap modul (persen, mangga, grafik naik, label harga, diskon, struk, timbangan, celengan) dan barang di Pasar Pintar. Semua SVG agar tajam |
+| Ilustrasi | Hanya gambar yang berhubungan dengan isi: ikon tiap modul (persen, mangga, grafik naik, label harga, diskon, struk, timbangan, celengan) dan barang di Misi Pasar. Semua SVG agar tajam |
 | Warna modul | Setiap modul punya warna pastel sendiri (dari satu rumus HSL, mengikuti mode terang/gelap). Warna label harga (docs/04 bagian 2.1) **tidak berubah** |
 | Aksen | Hijau toska (utama) dan kuning matahari (tombol pada kartu utama, bilah kemajuan, bintang) |
-| Maskot "Pinta" | Tas belanja tersenyum. Hanya muncul di sambutan, Beranda, kotak umpan balik (senang atau berpikir), dan ringkasan. **Tidak muncul di soal** |
+| Maskot "Lala" | Tas belanja tersenyum. Hanya muncul di sambutan, Beranda, kotak umpan balik (senang atau berpikir), dan ringkasan. **Tidak muncul di soal** |
 | Animasi | Pendek (≤ 0,6 detik): layar masuk, umpan balik muncul (salah: bergoyang pelan), model batang tumbuh, bintang muncul. Animasi diputar hanya saat layar berganti, bukan setiap kali tombol ditekan |
 | Perayaan | Konfeti hanya saat modul, tantangan literasi, atau misi selesai |
 | Kendali siswa | Saklar "Animasi dan efek perayaan" di Rapor Saya. Otomatis mati jika HP memakai pengaturan "kurangi gerakan" |
@@ -307,7 +307,7 @@ Semua suara dibuat langsung dengan **Web Audio API** (tanpa file audio): ringan,
 | Unsur | Aturan |
 |---|---|
 | Musik latar (v0.5.1, gaya *relaxing/ambient*) | Pad hangat (gelombang sinus) yang muncul dan menghilang perlahan, akor Cmaj7–Am7–Fmaj7–G6, sekitar 4,2 detik per akor, dengan denting lembut yang jarang seperti lonceng angin. Diredam dengan filter *low-pass* dan diberi gema halus agar tidak nyaring. Mulai setelah sentuhan pertama karena aturan browser |
-| Volume menyesuaikan | Volume normal di menu. **Dikecilkan otomatis** saat siswa mengerjakan soal latihan, contoh rumpang, Tantangan Literasi, atau kasir/hitung di Pasar Pintar |
+| Volume menyesuaikan | Volume normal di menu. **Dikecilkan otomatis** saat siswa mengerjakan soal latihan, contoh rumpang, Tantangan Literasi, atau kasir/hitung di Misi Pasar |
 | Efek suara | Semua memakai sinus yang diredam: "pop" lembut bernada rendah (semua tombol), "tik" sangat pelan (keypad), dua denting lembut (benar), nada rendah yang turun perlahan (salah), empat denting pelan (modul/tantangan/misi selesai) |
 | Hemat baterai | Suara berhenti saat aplikasi ditutup atau layar HP mati, dan lanjut saat dibuka lagi |
 | Kendali | Tombol speaker di Beranda, serta saklar **Musik latar** dan **Efek suara tombol** di Rapor Saya, masing-masing dengan **slider volume** (bawaan: musik 70%, efek 100%; suara tombol dinaikkan lagi ±6 dB di v0.5.3). Pilihan tersimpan di HP |

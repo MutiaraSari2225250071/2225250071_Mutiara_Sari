@@ -36,7 +36,7 @@
       cl('keluarTanya'); await wait();
       q('.lembar') ? L('Panel Keluar bisa dibuka dari Rapor') : F('panel dari rapor');
       cl('keluarBaru'); await wait(250);
-      (q('#nama') && /Pasar Pintar/.test(judul()) && !q('[data-act="gantiNamaBatal"]')) ? L('Keluar sebagai siswa baru: kembali ke layar awal isi nama') : F('layar awal: '+judul());
+      (q('#nama') && /Math Market/.test(judul()) && !q('[data-act="gantiNamaBatal"]')) ? L('Keluar sebagai siswa baru: kembali ke layar awal isi nama') : F('layar awal: '+judul());
       (localStorage.getItem('pp_nama')===null && S.stats.benar===0 && !S.stats.modul.M0) ? L('Nama dan progres lama terhapus') : F('data lama masih ada: '+localStorage.getItem('pp_nama')+' '+S.stats.benar);
       isiNama('Citra'); cl('mulaiNama'); await wait(250);
       (/Halo, Citra!/.test(judul()) && location.hash!=='#rapor') ? L('Siswa baru "Citra" masuk ke beranda') : F('siswa baru: '+judul()+' '+location.hash);

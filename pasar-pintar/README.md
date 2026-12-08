@@ -1,6 +1,6 @@
-# Pasar Pintar — Aplikasi Belajar Aritmetika Sosial (SMP)
+# Math Market — Aplikasi Belajar Aritmetika Sosial (SMP)
 
-> Nama kerja (*working title*): **Pasar Pintar**. Nama ini boleh diganti.
+> Nama aplikasi: **Math Market** (sebelumnya bernama Pasar Pintar). Nama folder, alamat web, dan data tersimpan tetap memakai `pasar-pintar`. Maskot dan asisten AI bernama **Lala**.
 
 Aplikasi belajar matematika materi **Aritmetika Sosial** (kelas VII SMP) yang **dibuka di browser** dan **dapat dipasang tanpa Play Store/App Store**, baik sebagai PWA (Android, iPhone, laptop) maupun sebagai file APK Android. Desainnya mengikuti **Teori Beban Kognitif** (*Cognitive Load Theory*, CLT) dan disusun dari hasil wawancara siswa (kode responden **S01**, kelas VIII A, 6 November 2026).
 
@@ -35,7 +35,7 @@ Keduanya terhubung lewat file CSV yang diekspor dari aplikasi.
 | [docs/10-literasi-matematika.md](docs/10-literasi-matematika.md) | Kerangka literasi (PISA/AKM), siklus pemodelan, jenis aktivitas, level L1–L3, indikator dan rapor literasi | Peneliti, desainer konten |
 | [docs/11-distribusi-dan-instalasi.md](docs/11-distribusi-dan-instalasi.md) | Membuka di browser, memasang PWA & APK tanpa toko aplikasi, hosting, QR code dan brosur | Developer, guru, siswa |
 | [docs/12-analisis-data-python.md](docs/12-analisis-data-python.md) | Alur data, format instrumen, analisis statistik dengan Python, rumus, dan aturan kode | Peneliti, developer |
-| [docs/14-integrasi-ai.md](docs/14-integrasi-ai.md) | Fitur AI Tanya Pinta dan Jelaskan kesalahanku (Google Gemini lewat Google Apps Script), privasi, panduan pemasangan API key | Developer, peneliti |
+| [docs/14-integrasi-ai.md](docs/14-integrasi-ai.md) | Fitur AI Tanya Lala dan Jelaskan kesalahanku (Google Gemini lewat Google Apps Script), privasi, panduan pemasangan API key | Developer, peneliti |
 | [docs/13-optimasi-smartphone.md](docs/13-optimasi-smartphone.md) | Perangkat sasaran, anggaran kinerja, tata letak, Keypad Rupiah, interaksi sentuh, keamanan data, daftar periksa smartphone | Developer, desainer |
 
 ## Urutan Membaca yang Disarankan

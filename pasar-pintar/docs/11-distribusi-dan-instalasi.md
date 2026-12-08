@@ -46,7 +46,7 @@ Rekomendasi untuk uji coba di sekolah: **utamakan cara B (PWA)** karena paling m
 **Android (Chrome)**
 1. Buka alamat aplikasi di Chrome.
 2. Ketuk tombol **"Pasang Aplikasi"** di aplikasi, atau menu ⋮ → **"Instal aplikasi" / "Tambahkan ke layar utama"**.
-3. Ikon Pasar Pintar muncul di layar utama.
+3. Ikon Math Market muncul di layar utama.
 
 **iPhone/iPad (Safari)**
 1. Buka alamat aplikasi di **Safari** (bukan browser lain).

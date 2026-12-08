@@ -1,6 +1,6 @@
-# Pinta AI: Perantara Google Apps Script
+# Lala AI: Perantara Google Apps Script
 
-Perantara antara aplikasi Pasar Pintar dan API Google Gemini.
+Perantara antara aplikasi Math Market dan API Google Gemini.
 
 - Kode: [Code.gs](Code.gs), ditempel di editor **script.google.com**
 - Panduan pemasangan, aturan privasi, dan hasil uji: [docs/14-integrasi-ai.md](../docs/14-integrasi-ai.md)

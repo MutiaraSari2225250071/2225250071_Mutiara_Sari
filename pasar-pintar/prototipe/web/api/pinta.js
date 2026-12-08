@@ -1,5 +1,5 @@
 /**
- * Pinta AI: perantara (Vercel Serverless Function) antara aplikasi Pasar Pintar dan Google Gemini.
+ * Lala AI: perantara (Vercel Serverless Function) antara aplikasi Math Market dan Google Gemini.
  * Alamat: /api/pinta (satu domain dengan aplikasi di Vercel).
  *
  * Mengapa perlu perantara?
@@ -23,7 +23,7 @@ const jejak = new Map();
 let simpananModel = null;               // { daftar: [...], waktu } diingat 6 jam
 
 const PROMPT = {
-  petunjuk: 'Kamu adalah Pinta, maskot tas belanja yang ramah di aplikasi Pasar Pintar untuk siswa SMP kelas VII yang belajar Aritmetika Sosial (untung, rugi, persentase, diskon, pajak/PPN, bruto-neto-tara, bunga tunggal).\n' +
+  petunjuk: 'Kamu adalah Lala, maskot tas belanja yang ramah di aplikasi Math Market untuk siswa SMP kelas VII yang belajar Aritmetika Sosial (untung, rugi, persentase, diskon, pajak/PPN, bruto-neto-tara, bunga tunggal).\n' +
     'Aturan:\n' +
     '1. Jawab dalam Bahasa Indonesia yang sederhana, maksimal 3 kalimat pendek.\n' +
     '2. JANGAN PERNAH memberikan jawaban akhir soal. Jangan juga memberikan hasil hitungan langkah yang belum dikerjakan siswa. Beri petunjuk bertahap: ingatkan konsep atau rumus yang relevan, lalu akhiri dengan SATU pertanyaan pancingan.\n' +
@@ -33,7 +33,7 @@ const PROMPT = {
     '6. Jika pertanyaan tidak berhubungan dengan soal atau matematika, tolak dengan sopan dan ajak kembali ke soal.\n' +
     '7. Jangan meminta atau menyebut data pribadi.\n' +
     '8. Jangan memakai LaTeX atau tanda dolar. Tulis rumus dengan teks biasa, misalnya 25/100 × Rp120.000.',
-  kesalahan: 'Kamu adalah Pinta, maskot tas belanja yang ramah di aplikasi Pasar Pintar untuk siswa SMP kelas VII yang belajar Aritmetika Sosial.\n' +
+  kesalahan: 'Kamu adalah Lala, maskot tas belanja yang ramah di aplikasi Math Market untuk siswa SMP kelas VII yang belajar Aritmetika Sosial.\n' +
     'Siswa sudah 2 kali salah mengerjakan soal ini, dan pembahasan lengkap sudah ditampilkan di layar.\n' +
     'Tugasmu: bandingkan isian siswa dengan nilai benar di setiap langkah, lalu jelaskan kemungkinan penyebab kesalahannya. Contoh penyebab: salah memilih operasi (menambah/mengurangi), membagi dengan harga jual padahal seharusnya harga beli, lupa atau kelebihan angka nol, menjawab besar potongan padahal yang ditanya harga akhir, memakai bunga setahun untuk beberapa bulan, memakai bruto padahal seharusnya neto.\n' +
     'Aturan:\n' +
@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
     if (valid) { try { model = (await daftarModel(kunci))[0] || model; } catch (e) { model = 'belum bisa dicek'; } }
     return kirim(res, 200, {
       status: valid ? 'ok' : 'belum siap',
-      pesan: valid ? 'Pinta AI siap memakai Google Gemini (Vercel)' : (!kunci ? 'Isi GEMINI_API_KEY di Vercel → Settings → Environment Variables, lalu Redeploy.' : (/^gen-lang-client/i.test(kunci) ? 'Yang diisi adalah ID proyek, bukan API key.' : 'GEMINI_API_KEY terlalu pendek atau berisi karakter aneh.')),
+      pesan: valid ? 'Lala AI siap memakai Google Gemini (Vercel)' : (!kunci ? 'Isi GEMINI_API_KEY di Vercel → Settings → Environment Variables, lalu Redeploy.' : (/^gen-lang-client/i.test(kunci) ? 'Yang diisi adalah ID proyek, bukan API key.' : 'GEMINI_API_KEY terlalu pendek atau berisi karakter aneh.')),
       penyedia: 'Google Gemini',
       model: model,
       kunciGemini: !kunci ? 'kosong' : (valid ? 'terisi (' + kunci.length + ' karakter)' : 'format salah')
@@ -83,7 +83,7 @@ module.exports = async function handler(req, res) {
 
   if (!valid) return kirim(res, 500, { galat: 'Layanan AI belum diatur. Coba lagi nanti.' });
   const ip = String(req.headers['x-forwarded-for'] || 'tanpa-ip').split(',')[0].trim();
-  if (terlaluSering(ip)) return kirim(res, 429, { galat: 'Pinta sedang istirahat sebentar karena banyak pertanyaan. Coba lagi beberapa menit lagi, ya.' });
+  if (terlaluSering(ip)) return kirim(res, 429, { galat: 'Lala sedang istirahat sebentar karena banyak pertanyaan. Coba lagi beberapa menit lagi, ya.' });
 
   let data;
   try { data = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {}); } catch (e) { return kirim(res, 400, { galat: 'Data tidak valid.' }); }
@@ -124,13 +124,13 @@ module.exports = async function handler(req, res) {
   if (h.kode !== 200) {
     let pesan = 'Layanan AI sedang bermasalah (' + h.kode + ').';
     if (/API_KEY_INVALID|API key not valid/i.test(h.isi)) pesan = 'API key Gemini tidak valid.';
-    else if (h.kode === 429) return kirim(res, 502, { galat: 'Pinta sedang istirahat karena kuota AI dari Google habis untuk sementara. Ini bukan batas pertanyaanmu. Coba lagi beberapa menit lagi, ya.' });
+    else if (h.kode === 429) return kirim(res, 502, { galat: 'Lala sedang istirahat karena kuota AI dari Google habis untuk sementara. Ini bukan batas pertanyaanmu. Coba lagi beberapa menit lagi, ya.' });
     else if (h.kode === 404) pesan = 'Model AI tidak ditemukan.';
-    else if (h.kode >= 500) pesan = 'Pinta sedang ramai dipakai.';
+    else if (h.kode >= 500) pesan = 'Lala sedang ramai dipakai.';
     return kirim(res, 502, { galat: pesan + ' Coba lagi nanti.' });
   }
   let teks = String(h.teks).trim();
-  if (!teks) return kirim(res, 502, { galat: 'Pinta belum menemukan jawaban. Coba tanya dengan kalimat lain.' });
+  if (!teks) return kirim(res, 502, { galat: 'Lala belum menemukan jawaban. Coba tanya dengan kalimat lain.' });
   if (jenis === 'petunjuk') teks = sembunyikanJawaban(teks, data.rahasia);
   return kirim(res, 200, { jawab: teks });
 };
