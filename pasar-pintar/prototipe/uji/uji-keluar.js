@@ -11,6 +11,11 @@
   async function jalan(){
     try{
       var S = window.__S;
+      /* layar pembuka */
+      var p = q(".pembuka");
+      (p && p.querySelector(".maskot") && /Math Market/.test(p.textContent)) ? L("Layar pembuka tampil dengan gambar troli") : F("layar pembuka tidak tampil");
+      await wait(2600);
+      !q(".pembuka") ? L("Layar pembuka hilang sendiri") : F("layar pembuka tidak hilang");
       /* progres palsu agar terlihat apakah tetap atau terhapus */
       S.stats.benar = 7; S.stats.dijawab = 9; S.stats.modul.M0 = {benar:4,total:4}; localStorage.setItem('pp_stats', JSON.stringify(S.stats));
       cl('go','beranda'); await wait();

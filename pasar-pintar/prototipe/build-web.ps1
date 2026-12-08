@@ -1,6 +1,6 @@
 # Membangun versi web mandiri (PWA) dari prototipe/pasar-pintar.html
 # Jalankan di PowerShell:  powershell -ExecutionPolicy Bypass -File .\build-web.ps1
-# Hasil: folder web/ (index.html, ikon). manifest.webmanifest dan sw.js sudah ada di folder web/.
+# Hasil: web/index.html. Ikon dibuat terpisah dengan buat-ikon.ps1. manifest.webmanifest dan sw.js sudah ada di folder web/.
 
 $ErrorActionPreference = 'Stop'
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -21,8 +21,8 @@ $headExtra = @'
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Belajar Aritmetika Sosial sambil belanja dan berjualan.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="ikon-troli-192.png" type="image/png">
+<link rel="apple-touch-icon" href="ikon-troli-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Math Market">
@@ -46,29 +46,6 @@ if ('serviceWorker' in navigator) {
 
 $html = "<!doctype html>`n<html lang=`"id`">`n<head>`n$headExtra$kepala</head>`n<body>`n$badan`n$bodyExtra</body>`n</html>`n"
 [System.IO.File]::WriteAllText((Join-Path $out 'index.html'), $html, (New-Object System.Text.UTF8Encoding($false)))
-
-# 2. Ikon PNG 192 dan 512 (kotak hijau toska dengan tulisan "Rp%")
-Add-Type -AssemblyName System.Drawing
-function Buat-Ikon([int]$ukuran, [string]$file) {
-  $bmp = New-Object System.Drawing.Bitmap $ukuran, $ukuran
-  $g = [System.Drawing.Graphics]::FromImage($bmp)
-  $g.SmoothingMode = 'AntiAlias'
-  $g.TextRenderingHint = 'AntiAliasGridFit'
-  $g.Clear([System.Drawing.ColorTranslator]::FromHtml('#0F766E'))
-  # lingkaran label harga di tengah (aman untuk ikon maskable)
-  $m = [int]($ukuran * 0.2)
-  $kuas = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#FFFFFF'))
-  $g.FillEllipse($kuas, $m, $m, $ukuran - 2 * $m, $ukuran - 2 * $m)
-  $font = New-Object System.Drawing.Font('Segoe UI', [single]($ukuran * 0.2), [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
-  $sf = New-Object System.Drawing.StringFormat
-  $sf.Alignment = 'Center'; $sf.LineAlignment = 'Center'
-  $teks = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#0F766E'))
-  $g.DrawString('Rp%', $font, $teks, (New-Object System.Drawing.RectangleF 0, 0, $ukuran, $ukuran), $sf)
-  $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
-  $g.Dispose(); $bmp.Dispose()
-}
-Buat-Ikon 192 (Join-Path $out 'icon-192.png')
-Buat-Ikon 512 (Join-Path $out 'icon-512.png')
 
 Write-Output "Selesai. Folder siap diunggah: $out"
 Get-ChildItem $out | Select-Object Name, Length | Format-Table -AutoSize

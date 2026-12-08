@@ -1,7 +1,7 @@
 // Service worker Math Market: menyimpan file aplikasi agar bisa dipakai tanpa internet.
 // Naikkan VERSI setiap kali index.html diubah, supaya HP siswa mengambil versi baru.
-const VERSI = 'pasar-pintar-v0.9.0';
-const FILE_INTI = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const VERSI = 'pasar-pintar-v0.9.1';
+const FILE_INTI = ['./', './index.html', './manifest.webmanifest', './ikon-troli-192.png', './ikon-troli-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSI).then((c) => c.addAll(FILE_INTI)).then(() => self.skipWaiting()));

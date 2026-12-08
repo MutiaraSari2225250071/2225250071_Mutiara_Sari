@@ -95,7 +95,7 @@ body.kp-open .wrap{padding-bottom:340px}
 .icon-btn.kanan{margin-left:0;margin-right:-10px;color:var(--primary)}
 /* Lala AI */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;align-items:center;gap:6px;min-height:48px;padding:4px 16px 4px 6px;border-radius:999px;border:0;background:var(--sun);color:var(--sun-ink);font-weight:800;box-shadow:var(--lift)}
-.fab .m-badan{fill:var(--surface)}
+.fab .m-badan{fill:#fff} .fab .m-tali{stroke:#0F766E} .fab .m-roda{fill:#0F766E}
 body.kp-open .fab{display:none}
 body.ada-fab .wrap{padding-bottom:190px}
 .lembar-latar{position:fixed;inset:0;z-index:55;background:rgba(5,12,10,.45)}
@@ -340,8 +340,14 @@ body.kp-open .actionbar,body.kp-open .bnav{display:none}
 .maskot.mini{width:38px;height:38px}
 .maskot.besar{width:96px;height:96px;margin:0 auto}
 .maskot.hero{position:absolute;right:12px;top:12px;width:68px;height:68px;z-index:1}
-.m-badan{fill:var(--sun)} .m-tali{fill:none;stroke:var(--primary);stroke-width:5;stroke-linecap:round}
-.home-hero .m-tali{stroke:var(--hero-ink)}
+.m-badan{fill:var(--sun)} .m-tali{fill:none;stroke:var(--primary);stroke-width:5;stroke-linecap:round;stroke-linejoin:round} .m-roda{fill:var(--primary)}
+.home-hero .m-tali{stroke:var(--hero-ink)} .home-hero .m-roda{fill:var(--hero-ink)}
+/* Layar pembuka: gambar ikon aplikasi muncul sebentar saat aplikasi dibuka */
+.pembuka{position:fixed;inset:0;z-index:90;background:#0F766E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;transition:opacity .35s ease}
+.pembuka.pergi{opacity:0;pointer-events:none}
+.pembuka .maskot{width:min(52vw,200px);height:min(52vw,200px);animation:pop .55s ease-out both}
+.pembuka .m-tali{stroke:#fff} .pembuka .m-roda{fill:#fff}
+.pembuka b{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1.2}
 .m-wajah{fill:var(--sun-ink)} .m-garis{fill:none;stroke:var(--sun-ink);stroke-width:3;stroke-linecap:round} .m-pipi{fill:var(--cheek);opacity:.75}
 .sambut{align-items:center;text-align:center}
 .bintang-row{display:flex;gap:6px;justify-content:center}
@@ -498,17 +504,21 @@ var ILUS_BARANG = {'Tas sekolah':'tas','Botol minum':'botol','Buku gambar':'buku
 var ILUS_MISI = {B1:['tas',200],B2:['sepatu',140],B3:['jaket',265],J1:['mangga',35],J2:['donat',330],J3:['jeruk',25]};
 function ikonTile(nama, hue, cls){ return '<span class="ikon'+(cls?' '+cls:'')+'" style="--h:'+hue+'">'+(ILUS[nama]||'')+'</span>'; }
 
-/* Maskot "Lala": tas belanja. Muncul hanya di sambutan, beranda, umpan balik, dan perayaan. */
+/* Maskot "Lala": troli belanja berisi susu dan jeruk. Muncul hanya di layar pembuka, sambutan, beranda, umpan balik, dan perayaan.
+   Ikon aplikasi (ikon.svg) memakai gambar yang sama. */
 function maskot(mood, cls){
-  var mata = mood==='hore' ? '<path d="M25 44q5-6 10 0M45 44q5-6 10 0" class="m-garis"/>'
-           : (mood==='mikir' ? '<circle cx="32" cy="42" r="3.5" class="m-wajah"/><circle cx="52" cy="42" r="3.5" class="m-wajah"/>'
-           : '<circle cx="30" cy="44" r="4" class="m-wajah"/><circle cx="50" cy="44" r="4" class="m-wajah"/>');
-  var mulut = mood==='hore' ? '<path d="M30 53q10 12 20 0z" class="m-wajah"/>'
-            : (mood==='mikir' ? '<path d="M34 58q6-3 12 0" class="m-garis"/>' : '<path d="M32 54q8 8 16 0" class="m-garis"/>');
+  var mata = mood==='hore' ? '<path d="M31 36q5-6 10 0M49 36q5-6 10 0" class="m-garis"/>'
+           : (mood==='mikir' ? '<circle cx="38" cy="33" r="3.4" class="m-wajah"/><circle cx="56" cy="33" r="3.4" class="m-wajah"/>'
+           : '<circle cx="36" cy="35" r="3.8" class="m-wajah"/><circle cx="54" cy="35" r="3.8" class="m-wajah"/>');
+  var mulut = mood==='hore' ? '<path d="M37 42q8 11 16 0z" class="m-wajah"/>'
+            : (mood==='mikir' ? '<path d="M40 46q6-3 12 0" class="m-garis"/>' : '<path d="M38 43q7 7 14 0" class="m-garis"/>');
   return '<svg class="maskot '+(cls||'')+'" viewBox="0 0 80 80" aria-hidden="true">'+
-    '<path d="M28 26v-7a12 12 0 0 1 24 0v7" class="m-tali"/>'+
-    '<rect x="12" y="22" width="56" height="52" rx="14" class="m-badan"/>'+
-    '<ellipse cx="23" cy="55" rx="5" ry="3" class="m-pipi"/><ellipse cx="57" cy="55" rx="5" ry="3" class="m-pipi"/>'+
+    '<rect x="30" y="6" width="15" height="22" rx="3" fill="#E0F2FE"/><path d="M30 13h15" stroke="#0284C7" stroke-width="4"/>'+            // kotak susu
+    '<circle cx="57" cy="18" r="9" fill="#F97316"/><path d="M57 10q1-6 7-6q0 6-7 6" fill="#22A35A"/>'+                                    // jeruk
+    '<path d="M4 13h8l11 49h43" class="m-tali"/>'+                                                                                         // gagang dan rangka
+    '<path d="M18 22h54a4 4 0 0 1 4 5l-6 23a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5l-7-23a4 4 0 0 1 4-5z" class="m-badan"/>'+                      // keranjang
+    '<circle cx="30" cy="71" r="5.5" class="m-roda"/><circle cx="59" cy="71" r="5.5" class="m-roda"/>'+
+    '<ellipse cx="28" cy="43" rx="4.5" ry="2.8" class="m-pipi"/><ellipse cx="62" cy="43" rx="4.5" ry="2.8" class="m-pipi"/>'+
     mata+mulut+'</svg>';
 }
 function bintang(n, total){
@@ -2345,7 +2355,24 @@ document.addEventListener('keydown', function(e){
 window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); pasang.prompt = e; render(); });
 window.addEventListener('appinstalled', function(){ pasang.installed = true; pasang.prompt = null; render(); });
 
+/* Layar pembuka: tampil 1,8 detik setiap aplikasi dibuka, bisa dilewati dengan mengetuk layar */
+function layarPembuka(){
+  var el = document.createElement('div');
+  el.className = 'pembuka';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = maskot('senang')+'<b>Math Market</b><span>Belajar Aritmetika Sosial</span>';
+  function tutup(){
+    el.classList.add('pergi');
+    setTimeout(function(){ el.remove(); }, 400);
+  }
+  el.addEventListener('click', tutup);
+  setTimeout(tutup, 1800);
+  document.body.appendChild(el);
+}
+
 readHash();
 render();
+layarPembuka();
 })();
+
 </script>

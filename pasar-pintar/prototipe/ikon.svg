@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Ikon aplikasi Math Market: Lala si troli belanja. Gambarnya sama dengan fungsi maskot() di pasar-pintar.html.
+       Setelah mengubah file ini, jalankan buat-ikon.ps1 -->
+  <rect width="512" height="512" fill="#0F766E"/>
+  <g transform="translate(96 92) scale(4)">
+    <rect x="30" y="6" width="15" height="22" rx="3" fill="#E0F2FE"/><path d="M30 13h15" stroke="#0284C7" stroke-width="4"/>
+    <circle cx="57" cy="18" r="9" fill="#F97316"/><path d="M57 10q1-6 7-6q0 6-7 6" fill="#86EFAC"/>
+    <path d="M4 13h8l11 49h43" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 22h54a4 4 0 0 1 4 5l-6 23a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5l-7-23a4 4 0 0 1 4-5z" fill="#FFC93C"/>
+    <circle cx="30" cy="71" r="5.5" fill="#FFFFFF"/><circle cx="59" cy="71" r="5.5" fill="#FFFFFF"/>
+    <ellipse cx="28" cy="43" rx="4.5" ry="2.8" fill="#FF8A73" opacity=".75"/><ellipse cx="62" cy="43" rx="4.5" ry="2.8" fill="#FF8A73" opacity=".75"/>
+    <circle cx="36" cy="35" r="3.8" fill="#3B2A00"/><circle cx="54" cy="35" r="3.8" fill="#3B2A00"/>
+    <path d="M38 43q7 7 14 0" fill="none" stroke="#3B2A00" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
