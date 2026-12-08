@@ -4,7 +4,7 @@
 
 1. **Satu layar, satu tugas.** Tiap layar hanya memuat satu kartu materi, satu langkah, atau satu soal.
 2. **Sedikit kata.** Instruksi ≤ 2 kalimat; kartu materi ≤ 40 kata.
-3. **Tanpa dekorasi.** Gambar hanya jika membantu memahami soal. Semua ilustrasi SVG (EL03).
+3. **Tanpa dekorasi di layar materi dan soal.** Suasana supermarket hanya di layar menu (bagian 8). Gambar hanya jika membantu memahami soal. Semua ilustrasi SVG (EL03).
 4. **Konsisten.** Posisi tombol, warna, dan istilah sama di semua layar.
 5. **Semua yang dibutuhkan terlihat.** Panel Diketahui–Ditanya dan kotak jawaban tampil bersamaan tanpa menggulir (*mobile first*: 360×640 dp).
 6. **Ramah jari.** Area sentuh ≥ 48 dp; tombol utama di bagian bawah layar (mudah dijangkau ibu jari).
@@ -282,6 +282,7 @@ Tujuannya membuat aplikasi lebih menarik **tanpa menambah beban ekstrinsik** (DS
 | Unsur | Aturan |
 |---|---|
 | Ilustrasi | Hanya gambar yang berhubungan dengan isi: ikon tiap modul (persen, mangga, grafik naik, label harga, diskon, struk, timbangan, celengan) dan barang di Misi Pasar. Semua SVG agar tajam |
+| Suasana supermarket (v0.10) | Hanya di **layar menu**: isi nama, Beranda, daftar Belajar, Literasi, Misi Pasar, dan Rapor. Isinya kanopi, rak barang, kucing kasir, Lala mendorong diri di lorong, dan lantai kotak-kotak. Semua SVG/CSS buatan sendiri. Begitu siswa membuka materi, soal, tantangan, atau misi, latar kembali polos (prinsip *coherence*) |
 | Warna modul | Setiap modul punya warna pastel sendiri (dari satu rumus HSL, mengikuti mode terang/gelap). Warna label harga (docs/04 bagian 2.1) **tidak berubah** |
 | Aksen | Hijau toska (utama) dan kuning matahari (tombol pada kartu utama, bilah kemajuan, bintang) |
 | Maskot "Lala" | Troli belanja tersenyum (sama dengan ikon aplikasi, `prototipe/ikon.svg`). Hanya muncul di layar pembuka (1,8 detik, bisa dilewati dengan ketukan), sambutan, Beranda, kotak umpan balik (senang atau berpikir), dan ringkasan. **Tidak muncul di soal** |

@@ -19,6 +19,12 @@
       /* progres palsu agar terlihat apakah tetap atau terhapus */
       S.stats.benar = 7; S.stats.dijawab = 9; S.stats.modul.M0 = {benar:4,total:4}; localStorage.setItem('pp_stats', JSON.stringify(S.stats));
       cl('go','beranda'); await wait();
+      /* suasana supermarket hanya di layar menu */
+      var menu = ['beranda','belajar','literasi','pasar','rapor'].filter(function(r){ cl('go',r); return q('.adegan') && document.body.classList.contains('toko'); });
+      menu.length===5 ? L('Suasana supermarket tampil di 5 layar menu') : F('suasana hanya di: '+menu.join(','));
+      var polos = [['belajar','bukaModul'],['literasi','bukaLit'],['pasar','bukaMisi']].filter(function(x){ location.hash=x[0]; S.route=x[0]; S.mOpen=S.litOpen=S.pasarOpen=false; window.__gambar(); cl(x[1]); return !q('.adegan') && !document.body.classList.contains('toko'); });
+      polos.length===3 ? L('Latar kembali polos di materi, literasi, dan misi') : F('latar tidak polos, hanya: '+polos.join(' '));
+      S.mOpen=S.litOpen=S.pasarOpen=false; S.cur=null; S.route='beranda'; location.hash='beranda'; window.__gambar(); await wait(200);
       /Penguji/.test(judul()) ? L('Beranda menyapa "'+judul()+'"') : F('judul beranda: '+judul());
       var t = q('.top [data-act="keluarTanya"]'); t && t.getAttribute('aria-label') ? L('Tombol Keluar ada di kanan atas beranda') : F('tombol keluar beranda tidak ada');
       cl('keluarTanya'); await wait();

@@ -135,7 +135,7 @@ analisis/                     # Python – analisis statistik
 - **Satu layar, satu tugas.**
 - **Instruksi maksimal 2 kalimat**, kalimat maksimal 20 kata.
 - **Label warna harga tetap** (docs/04): `hargaAwal` biru, `potongan` oranye, `hargaAkhir` hijau, `untung` hijau tua, `rugi` merah, `pajak` ungu. Warna **selalu** disertai teks label dan ikon.
-- **Tanpa gambar dekoratif.** Ilustrasi dan stimulus memakai SVG.
+- **Tanpa gambar dekoratif di layar materi, soal, literasi, dan misi.** Suasana supermarket (`adeganBesar`, `adeganRak`) hanya untuk layar menu (docs/04 bagian 8). Ilustrasi dan stimulus memakai SVG.
 - **Tanpa timer** di Mode Belajar.
 - Informasi yang dibutuhkan untuk menjawab **terlihat bersamaan** dengan kotak jawaban.
 - Angka rupiah selalu memakai `formatRupiah()` → `Rp1.250.000`.

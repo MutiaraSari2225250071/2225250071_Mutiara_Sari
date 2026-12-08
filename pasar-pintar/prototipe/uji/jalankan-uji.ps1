@@ -17,6 +17,7 @@ function Invoke-Uji($berkas, $nama) {
   # Data awal: nama siswa tiruan, lalu variabel penting dibuka agar bisa diperiksa skrip uji
   $h = Set-Sekali $h '<head>' "<head>`n<script>try{localStorage.clear();localStorage.setItem('pp_nama',JSON.stringify('Penguji'))}catch(e){}</script>"
   foreach ($v in 'MODUL = {};', 'MISI = [', 'LIT = [', 'S = {') { $n = $v.Split(' ')[0]; $h = Set-Sekali $h "var $v" ("var $n = window.__$n = " + $v.Substring($n.Length + 3)) }
+  $h = Set-Sekali $h 'function render(){' 'window.__gambar = render; function render(){'
   $h = Set-Sekali $h 'function fmtAI(t){' 'window.__fmtAI = fmtAI; function fmtAI(t){'
   $i = $h.LastIndexOf('</body>'); $h = $h.Substring(0, $i) + '<script>' + [IO.File]::ReadAllText("$PSScriptRoot\$berkas", $enc) + '</script>' + $h.Substring($i)
   New-Item -ItemType Directory -Force "$kerja\$nama" | Out-Null

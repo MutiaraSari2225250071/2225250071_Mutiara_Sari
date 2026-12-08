@@ -24,7 +24,7 @@ Teori Beban Kognitif (Sweller, 1988; Sweller, van Merriënboer & Paas, 1998, 201
 | *Signaling* | Penanda visual membantu fokus | Warna dan label tetap untuk jenis harga; sorotan pada kata kunci soal |
 | *Segmenting* | Materi dipecah menjadi bagian kecil | Kartu materi pendek; soal cerita per kalimat |
 | *Pre-training* | Mengenalkan konsep/istilah kunci sebelum materi utama | Modul M0 prasyarat dan kartu istilah di awal tiap modul |
-| *Coherence* | Membuang hal yang tidak relevan | Tanpa gambar dekoratif, tanpa musik latar di mode belajar |
+| *Coherence* | Membuang hal yang tidak relevan | Tanpa gambar dekoratif di layar materi dan soal (suasana supermarket hanya di layar menu), tanpa musik latar di mode belajar |
 | *Variability effect* | Variasi konteks membantu transfer setelah skema dasar terbentuk | Soal Kembar dengan konteks berbeda; skenario simulasi beragam |
 | *Self-explanation* | Menjelaskan langkah memperkuat skema | Fitur Jelaskan ke Teman dan Pilih Operasi |
 

@@ -363,6 +363,38 @@ body.kp-open .actionbar,body.kp-open .bnav{display:none}
 .saklar[aria-checked="true"]{background:var(--primary)}
 .saklar[aria-checked="true"] span{left:26px}
 
+/* ---------- Suasana supermarket: HANYA di layar menu (body.toko). Layar materi dan soal tetap polos agar siswa fokus ---------- */
+:root{--lantai-a:#DDF3FA;--lantai-b:#F3FBFE;--kayu:#C98243;--kayu-tua:#A5642C;--kanopi:#FFFFFF;--redup:1}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--lantai-a:#12262B;--lantai-b:#0E1D21;--kayu:#8A5A30;--kayu-tua:#6B4423;--kanopi:#D9E5E2;--redup:.82} }
+:root[data-theme="dark"]{--lantai-a:#12262B;--lantai-b:#0E1D21;--kayu:#8A5A30;--kayu-tua:#6B4423;--kanopi:#D9E5E2;--redup:.82}
+body.toko{background:conic-gradient(var(--lantai-a) 25%,var(--lantai-b) 0 50%,var(--lantai-a) 0 75%,var(--lantai-b) 0) 0 0/72px 72px}
+body.toko::before,.toko .top{background:#0F766E}
+.toko .top{color:#fff;border-bottom:0}
+.toko .top p,.toko .top .icon-btn{color:#fff}
+.adegan{display:block;width:100%;max-width:560px;margin:0 auto;filter:brightness(var(--redup))}
+.adegan text{font-family:var(--display);font-weight:600}
+.adegan + .wrap{padding-top:12px}
+.adegan .m-tali{stroke:#0F766E} .adegan .m-roda{fill:#0F766E} .adegan .m-badan{fill:#FFC83D} .adegan .m-wajah{fill:#4A3300} .adegan .m-garis{stroke:#4A3300}
+.adegan .jalan{animation:dorong 9s ease-in-out infinite}
+.adegan .lambai{transform-box:fill-box;transform-origin:50% 100%;animation:lambai 1.6s ease-in-out infinite}
+@keyframes dorong{0%,100%{transform:translateX(-12px)}50%{transform:translateX(34px)}}
+@keyframes lambai{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(16deg)}}
+.toko .home-hero{border:4px solid var(--sun);border-radius:24px}
+.toko .home-hero > .eyebrow,.toko .home-hero > h2,.toko .home-hero > p{padding-right:0}
+.toko .tile.warna{position:relative;overflow:hidden;padding-top:34px;border-radius:18px}
+.toko .tile.warna::before{content:"";position:absolute;inset:0 0 auto;height:24px;
+  background:repeating-linear-gradient(90deg,hsl(var(--h) 75% 55%) 0 16px,var(--kanopi) 16px 32px);
+  -webkit-mask:linear-gradient(#000 0 0) 0 0/100% 16px no-repeat,radial-gradient(circle at 8px 0,#000 7.5px,transparent 8px) 0 16px/16px 8px repeat-x;
+  mask:linear-gradient(#000 0 0) 0 0/100% 16px no-repeat,radial-gradient(circle at 8px 0,#000 7.5px,transparent 8px) 0 16px/16px 8px repeat-x}
+.toko .tile.warna .ilu{width:42px;height:42px}
+.toko .mod,.item{border-bottom:7px solid var(--kayu)}
+.toko .note{background:var(--surface)}
+.toko .stat{border-top:6px solid var(--sun)}
+.toko .stat:nth-child(3n+2){border-top-color:#FF6F61} .toko .stat:nth-child(3n){border-top-color:#3DB8E8}
+.toko .sec-t,.toko .sec-t + p{color:var(--text)}
+.toko .bnav{border-top:4px solid var(--sun)}
+.toko .bnav button[aria-current="page"] .ic{background:var(--sun);color:var(--sun-ink);border-radius:99px;box-sizing:content-box;padding:3px 14px}
+
 /* ---------- Animasi (pendek; mati jika "kurangi gerakan" atau saklar animasi mati) ---------- */
 @keyframes naik{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.05);opacity:1}100%{transform:scale(1)}}
@@ -521,6 +553,81 @@ function maskot(mood, cls){
     '<ellipse cx="28" cy="43" rx="4.5" ry="2.8" class="m-pipi"/><ellipse cx="62" cy="43" rx="4.5" ry="2.8" class="m-pipi"/>'+
     mata+mulut+'</svg>';
 }
+/* ================= Suasana supermarket (hanya untuk layar menu) =================
+   Semua gambar dibuat sendiri. Tiap barang digambar berdiri di atas titik (0,0), tinggi maksimal 34. */
+var BARANG = {
+  susu:'<path d="M-9 0v-23l4-7H5l4 7V0z" fill="#EAF6FF"/><path d="M-9-19H9v9H-9z" fill="#3DA5E8"/><rect x="-5" y="-33" width="10" height="4" rx="1" fill="#3DA5E8"/>',
+  jeruk:'<circle cx="0" cy="-10" r="10" fill="#FF9A2E"/><path d="M0-19q1-6 8-6q-1 6-8 6" fill="#4CB963"/><circle cx="-4" cy="-13" r="2" fill="#FFC27A"/>',
+  apel:'<path d="M0-18c8-5 13 3 10 10-2 6-6 9-10 7-4 2-8-1-10-7-3-7 2-15 10-10z" fill="#EF4B4B"/><path d="M0-18q0-5 3-7" stroke="#7A4A21" stroke-width="2" fill="none"/><path d="M2-21q5-5 9-2q-4 4-9 2" fill="#4CB963"/>',
+  pisang:'<path d="M-13-17c2 10 13 15 25 8l1 4C4 4-13 2-17-15z" fill="#FFD93B"/><path d="M-17-15l0-4 4 2z" fill="#7A4A21"/>',
+  roti:'<path d="M-15 0v-13c-6-9 4-12 15-12s21 3 15 12V0z" fill="#E7A455"/><path d="M-11-3v-11c-4-5 3-7 11-7s15 2 11 7v11z" fill="#FFF8E7"/>',
+  kaleng:'<rect x="-9" y="-25" width="18" height="25" rx="3" fill="#E5484D"/><path d="M-9-18H9v10H-9z" fill="#fff"/><circle cx="0" cy="-13" r="3.5" fill="#FF9A2E"/><rect x="-9" y="-26" width="18" height="3" rx="1.5" fill="#C9D3D8"/>',
+  jus:'<path d="M-5-31H5v6c4 2 5 5 5 8V-3q0 3-3 3H-7q-3 0-3-3v-14c0-3 1-6 5-8z" fill="#8ED081"/><rect x="-5" y="-34" width="10" height="5" rx="1.5" fill="#2F9E5B"/><circle cx="0" cy="-11" r="5" fill="#fff"/>',
+  sereal:'<rect x="-11" y="-33" width="22" height="33" rx="2" fill="#8B6BE0"/><circle cx="0" cy="-13" r="7" fill="#FFD93B"/><circle cx="0" cy="-13" r="2.6" fill="#8B6BE0"/><rect x="-7" y="-29" width="14" height="5" rx="2" fill="#fff"/>',
+  permen:'<rect x="-11" y="-23" width="22" height="23" rx="6" fill="#DDF5FF"/><circle cx="-5" cy="-5" r="4" fill="#FF6FA5"/><circle cx="4" cy="-5" r="4" fill="#FFD93B"/><circle cx="0" cy="-12" r="4" fill="#4CB9E7"/><circle cx="7" cy="-13" r="3" fill="#8ED081"/><circle cx="-7" cy="-13" r="3" fill="#8B6BE0"/><rect x="-10" y="-28" width="20" height="6" rx="3" fill="#FF6FA5"/>',
+  semangka:'<path d="M-17-15h34a17 15 0 0 1-34 0z" fill="#2F9E5B"/><path d="M-13-15h26a13 11 0 0 1-26 0z" fill="#FF5C6C"/><path d="M-6-11v2M0-10v3M6-11v2" stroke="#4A1620" stroke-width="2" stroke-linecap="round"/>',
+  donat:'<circle cx="0" cy="-11" r="11" fill="#E7A455"/><circle cx="0" cy="-12" r="9" fill="#FF8FBF"/><circle cx="0" cy="-12" r="3.4" fill="#FFE0AE"/><path d="M-6-15l2 1M5-17l-1 2M6-9l-2-1M-4-6l1-2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  wortel:'<path d="M-5-22h10L1-1q-1 2-2 0z" fill="#FF8A2E"/><path d="M0-22q-8-4-6-11q5 2 6 8q1-7 6-8q2 7-6 11" fill="#4CB963"/>',
+  buku:'<rect x="-13" y="-29" width="8" height="29" rx="1.5" fill="#EF5B5B"/><rect x="-4" y="-33" width="8" height="33" rx="1.5" fill="#3DA5E8"/><rect x="5" y="-26" width="8" height="26" rx="1.5" fill="#4CB963"/><path d="M-13-22h8M-4-26h8M5-19h8" stroke="#fff" stroke-width="2.5"/>',
+  diskon:'<circle cx="0" cy="-16" r="16" fill="#EF4B4B"/><circle cx="0" cy="-16" r="13" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M6-22L-6-10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-5" cy="-20" r="3" fill="#fff"/><circle cx="5" cy="-12" r="3" fill="#fff"/>',
+  struk:'<path d="M-10-33h20V0l-4-3-3 3-3-3-3 3-3-3-4 3z" fill="#fff"/><path d="M-6-27H6M-6-21H6M-6-15H2" stroke="#9AB0B5" stroke-width="2"/><path d="M-6-9H6" stroke="#EF4B4B" stroke-width="2.5"/>',
+  piala:'<path d="M-10-33h20v9a10 10 0 0 1-20 0z" fill="#FFC21F"/><path d="M-10-30h-5q0 9 7 10M10-30h5q0 9-7 10" fill="none" stroke="#FFC21F" stroke-width="3"/><path d="M-2-15h4v8h-4z" fill="#E5A400"/><rect x="-9" y="-7" width="18" height="7" rx="2" fill="#A5642C"/>',
+  bintang:'<path d="M0-30l4.4 9 9.9 1.4-7.1 7 1.7 9.9L0-7.400l-8.900 4.700 1.700-9.900-7.100-7 9.900-1.400z" fill="#FFC21F"/>'
+};
+/* Deretan barang di atas satu papan rak, jaraknya dibagi rata */
+function papanRak(x, y, lebar, daftar, skala){
+  var jarak = lebar/daftar.length;
+  return daftar.map(function(n,i){ return '<g transform="translate('+(x+jarak*(i+.5)).toFixed(1)+' '+y+') scale('+(skala||1)+')">'+BARANG[n]+'</g>'; }).join('')+
+    '<rect x="'+(x-4)+'" y="'+y+'" width="'+(lebar+8)+'" height="7" rx="3" fill="#C98243"/>';
+}
+/* Kanopi bergaris merah putih sepanjang bagian atas */
+function kanopi(){
+  var s = '';
+  for(var i=0;i<12;i++) s += '<path d="M'+(i*30)+' 0h30v14a15 11 0 0 1-30 0z" fill="'+(i%2?'#FFFFFF':'#FF6F61')+'"/>';
+  return s;
+}
+function lalaDi(x, y, ukuran, mood){
+  return '<g class="jalan"><g transform="translate('+x+' '+y+') scale('+(ukuran/80)+')">'+maskot(mood).replace(/<svg[^>]*>|<\/svg>/g,'')+'</g></g>';
+}
+/* Kucing oranye penjaga kasir */
+var KASIR = '<g transform="translate(297 0)">'+
+  '<g class="lambai"><path d="M22 128q16-10 14-30" fill="none" stroke="#F79A3E" stroke-width="10" stroke-linecap="round"/></g>'+
+  '<path d="M-24 138q0-34 24-34t24 34z" fill="#2FA39A"/><path d="M-11 138v-24h22v24z" fill="#fff"/>'+
+  '<path d="M-24 84l-3-24 17 10zM24 84l3-24-17 10z" fill="#F79A3E"/><path d="M-21 74l-2-8 7 4zM21 74l2-8-7 4z" fill="#FFC9B8"/>'+
+  '<ellipse cx="0" cy="88" rx="27" ry="22" fill="#F79A3E"/><path d="M-5 67l5 9 5-9M-27 86l8 2M27 86l-8 2" stroke="#D9761B" stroke-width="3" stroke-linecap="round" fill="none"/>'+
+  '<ellipse cx="0" cy="97" rx="13" ry="9" fill="#FFF3E2"/><circle cx="-11" cy="86" r="3.6" fill="#3B2412"/><circle cx="11" cy="86" r="3.6" fill="#3B2412"/><circle cx="-10" cy="85" r="1.2" fill="#fff"/><circle cx="12" cy="85" r="1.2" fill="#fff"/>'+
+  '<path d="M-3 93h6l-3 3z" fill="#E5636B"/><path d="M-6 98q3 4 6 0q3 4 6 0" stroke="#3B2412" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+  '<path d="M-20 70q20-16 40 0l-2 4q-18-10-36 0z" fill="#EF4B4B"/></g>';
+/* Pemandangan besar: Beranda dan layar isi nama */
+function adeganBesar(mood){
+  var lantai = '';
+  for(var i=-6;i<=6;i++) lantai += 'M'+(180+i*34)+' 150L'+(180+i*62)+' 206';
+  return '<svg class="adegan" viewBox="0 0 360 206" aria-hidden="true">'+
+    '<rect width="360" height="152" fill="#FFEFC2"/><path d="M0 60h360M0 100h360" stroke="#FFE3A0" stroke-width="14"/>'+
+    '<rect y="150" width="360" height="56" fill="#BFE6F2"/><path d="'+lantai+'M0 164h360M0 182h360" stroke="#E9F8FC" stroke-width="2.5"/>'+
+    '<rect x="8" y="62" width="156" height="94" rx="6" fill="#FFD699"/>'+
+    papanRak(12,102,148,['susu','sereal','jus','permen','kaleng'])+papanRak(12,149,148,['apel','roti','semangka','donat','jeruk'])+
+    '<path d="M122 20v14M238 20v14" stroke="#A5642C" stroke-width="3"/><rect x="104" y="31" width="152" height="28" rx="12" fill="#0F766E" stroke="#FFC83D" stroke-width="3"/><text x="180" y="51" text-anchor="middle" font-size="17" fill="#fff">MATH MARKET</text>'+
+    '<g transform="translate(192 112) scale(1.05)">'+BARANG.diskon+'</g>'+
+    KASIR+
+    '<path d="M206 136h148v42q0 4-4 4H210q-4 0-4-4z" fill="#FF8F6B"/><path d="M206 150h148v10H206z" fill="#FFB08F"/><rect x="200" y="131" width="160" height="9" rx="4" fill="#A5642C"/>'+
+    '<path d="M214 131l5-18h30l5 18z" fill="#5B7C8D"/><rect x="221" y="102" width="26" height="13" rx="3" fill="#35505E"/><text x="234" y="112" text-anchor="middle" font-size="9" fill="#9CF5C0">Rp</text><path d="M222 121h24M221 126h26" stroke="#CFE0E8" stroke-width="2.500" stroke-dasharray="4 2.500"/>'+
+    '<g transform="translate(24 186)">'+BARANG.apel+'</g><g transform="translate(44 184)">'+BARANG.jeruk+'</g><g transform="translate(64 186)">'+BARANG.apel+'</g><path d="M8 178h72l-5 24H13z" fill="#C98243"/><path d="M10 186h68M12 194h64" stroke="#A5642C" stroke-width="2.500"/>'+
+    lalaDi(104,124,78,mood||'senang')+kanopi()+'</svg>';
+}
+/* Pemandangan pendek untuk layar menu lain. Isi raknya berbeda di tiap layar */
+var RAK_LAYAR = {
+  belajar:['apel','susu','pisang','sereal','wortel','jus'],
+  literasi:['struk','diskon','buku','kaleng','struk','permen'],
+  pasar:['semangka','roti','jeruk','donat','apel','pisang'],
+  rapor:['piala','bintang','buku','bintang','piala','donat']
+};
+function adeganRak(layar){
+  return '<svg class="adegan" viewBox="0 0 360 104" aria-hidden="true">'+
+    '<rect width="360" height="92" fill="#FFEFC2"/><rect y="88" width="360" height="16" fill="#BFE6F2"/><rect x="8" y="30" width="248" height="60" rx="6" fill="#FFD699"/>'+
+    papanRak(14,80,236,RAK_LAYAR[layar],1.3)+lalaDi(268,32,66,layar==='rapor'?'hore':'senang').replace('class="jalan"','')+kanopi()+'</svg>';
+}
+
 function bintang(n, total){
   var s = '<div class="bintang-row" aria-label="'+n+' dari '+total+' bintang">';
   for(var i=0;i<total;i++) s += '<svg class="bintang'+(i<n?' on':'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
@@ -1372,13 +1479,13 @@ function pasangUI(){
   return '<p class="note"><b>Pasang di HP:</b> buka menu ⋮ di Chrome, lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</p>';
 }
 function rOnboard(){
-  if(S.namaLama) return header('Ganti nama','Progresmu tetap tersimpan')+wrap(
-    '<section class="card">'+maskot('senang','besar')+'<h2>Mau dipanggil siapa sekarang?</h2>'+
+  if(S.namaLama) return header('Ganti nama','Progresmu tetap tersimpan')+adeganBesar()+wrap(
+    '<section class="card"><h2>Mau dipanggil siapa sekarang?</h2>'+
     '<label class="eyebrow" for="nama">Nama panggilan baru</label>'+
     '<input id="nama" class="input" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="'+esc(S.namaLama)+'"></section>'
   )+actionbar(btn('Batal','gantiNamaBatal',{cls:'secondary'})+btn('Simpan','mulaiNama'));
-  return header('Math Market','Belajar Aritmetika Sosial')+wrap(
-    '<section class="card">'+maskot('hore','besar loncat')+'<h2>Halo! Aku Lala, teman belanjamu.</h2><p>Siapa nama panggilanmu?</p>'+
+  return header('Math Market','Belajar Aritmetika Sosial')+adeganBesar('hore')+wrap(
+    '<section class="card"><h2>Halo! Aku Lala, teman belanjamu.</h2><p>Siapa nama panggilanmu?</p>'+
     '<p class="muted">Nama ini hanya tersimpan di HP ini.</p>'+
     '<label class="eyebrow" for="nama">Nama panggilan</label>'+
     '<input id="nama" class="input" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Contoh: Rani"></section>'+
@@ -1395,29 +1502,28 @@ function rBeranda(){
   else { k = modulBerikut(); if(k){ judul=k+' '+MODUL[k].judul; teks=MODUL[k].sub+'.'; label='Mulai belajar'; } }
   var selesai = URUTAN.filter(function(x){ return S.stats.modul[x]; }).length;
   var pr = Math.round(selesai/URUTAN.length*100);
-  var hero = '<section class="home-hero">'+maskot(k?'senang':'hore','hero melayang')+
+  var hero = '<section class="home-hero">'+
     (k ? '<span class="eyebrow">Modul '+(URUTAN.indexOf(k)+1)+' dari '+URUTAN.length+'</span><h2>'+judul+'</h2><p>'+teks+'</p>'
        : '<span class="eyebrow">Semua modul selesai</span><h2>Hebat! Kamu sudah menyelesaikan '+URUTAN.length+' modul.</h2><p>Ulangi modul mana pun atau coba Tantangan Literasi dan Misi Pasar.</p>')+
     '<div class="prog prog-hero" role="progressbar" aria-label="Modul selesai" aria-valuemin="0" aria-valuemax="'+URUTAN.length+'" aria-valuenow="'+selesai+'"><i style="width:'+pr+'%"></i></div>'+
-    '<span class="small">'+selesai+' dari '+URUTAN.length+' modul selesai</span>'+
     (k ? btn(label,'bukaModul',{arg:k}) : btn('Lihat modul','go',{arg:'belajar'}))+'</section>';
   var tombolMusik = Suara.ada ? '<button class="icon-btn kanan" data-act="musikToggle" aria-pressed="'+(S.musik?'true':'false')+'" aria-label="'+(S.musik?'Matikan musik':'Nyalakan musik')+'">'+(S.musik?I.suara:I.bisu)+'</button>' : '';
   var tombolKeluar = '<button class="icon-btn" data-act="keluarTanya" aria-haspopup="dialog" aria-label="Keluar atau ganti nama">'+I.keluar+'</button>';
-  return header('Halo, '+esc(S.nama)+'!', selesai+' dari '+URUTAN.length+' modul selesai', null, tombolMusik+tombolKeluar)+wrap(
+  return header('Halo, '+esc(S.nama)+'!', selesai+' dari '+URUTAN.length+' modul selesai', null, tombolMusik+tombolKeluar)+adeganBesar(k?'senang':'hore')+wrap(
     hero+
     '<div class="grid2">'+
       '<button class="tile warna" style="--h:265" data-act="go" data-arg="literasi">'+ILUS.lup+'<strong>Tantangan Literasi</strong><span>'+Object.keys(S.stats.litDone).length+' dari '+LIT.length+' tantangan selesai</span></button>'+
       '<button class="tile warna" style="--h:35" data-act="go" data-arg="pasar">'+ILUS.keranjang+'<strong>Misi Pasar</strong><span>'+Object.keys(S.stats.pasarDone).length+' dari '+MISI.length+' misi belanja dan berjualan</span></button>'+
       '<button class="tile wide warna" style="--h:170" data-act="go" data-arg="rapor">'+ILUS.piala+'<div><strong>Rapor Saya</strong><br><span>'+S.stats.benar+' dari '+S.stats.dijawab+' soal benar</span></div></button>'+
     '</div>'+
-    pasangUI()+'<p class="note">Prototipe v0.9. Progres hanya tersimpan di HP ini.</p>'
+    pasangUI()+'<p class="note">Prototipe v0.10. Progres hanya tersimpan di HP ini.</p>'
   )+nav();
 }
 
 /* ================= Layar: Belajar (mesin modul) ================= */
 function rBelajar(){
   if(S.cur && M() && S.mOpen) return rModul();
-  return header('Belajar','Pilih modul. Urutan yang disarankan dari atas.')+wrap(
+  return header('Belajar','Pilih modul. Urutan yang disarankan dari atas.')+adeganRak('belajar')+wrap(
     '<div class="modlist">'+URUTAN.map(function(k){
       var d = MODUL[k], r = S.stats.modul[k], st = S.mods[k];
       var info = r ? 'Selesai · '+r.benar+'/'+r.total+' benar' : (st && st.tahap!=='ringkasan' ? 'Sedang dipelajari' : d.sub);
@@ -1571,7 +1677,7 @@ function fmtUnit(v, unit){ return unit==='persen' ? pct(v) : (unit==='kg' ? grp(
 function rLiterasi(){
   var L = S.lit, T = litById(L.id);
   if(!S.litOpen || !T){
-    return header('Tantangan Literasi','Pakai matematika untuk memutuskan')+wrap(
+    return header('Tantangan Literasi','Pakai matematika untuk memutuskan')+adeganRak('literasi')+wrap(
       '<p class="note">Setiap tantangan memakai siklus yang sama: <b>Pahami → Ubah → Hitung → Cek &amp; Putuskan</b>. Kerjakan setelah menyelesaikan modulnya.</p>'+
       '<div class="modlist">'+LIT.map(function(t){
         var done = S.stats.litDone[t.id];
@@ -1632,7 +1738,7 @@ function rPasar(){
         return '<button class="mod'+(done?' done':'')+'" data-act="bukaMisi" data-arg="'+x.id+'">'+ikonTile(ILUS_MISI[x.id][0],ILUS_MISI[x.id][1])+'<span class="tx"><span class="eyebrow">Level '+x.level+'</span><strong>'+x.judul+'</strong><span>'+(done?'Selesai · ':'')+x.ringkas+'</span></span>'+I.next+'</button>';
       }).join('')+'</div>';
     };
-    return header('Misi Pasar','Belanja dan berjualan')+wrap(
+    return header('Misi Pasar','Belanja dan berjualan')+adeganRak('pasar')+wrap(
       kel('belanja','Misi belanja','Pilih barang sesuai uangmu, lalu hitung di kasir.')+
       kel('jual','Misi berjualan','Hitung modal, harga jual, dan untung daganganmu.')
     )+nav();
@@ -1715,7 +1821,7 @@ function rRapor(){
   var akur = st.dijawab ? Math.round(st.benar/st.dijawab*100) : 0;
   var rp = st.paas.length ? (st.paas.reduce(function(a,b){return a+b;},0)/st.paas.length).toFixed(1).replace('.',',') : '—';
   var mkList = Object.keys(st.mk).filter(function(k){return st.mk[k]>0 && MK_TEKS[k];});
-  return header('Rapor Saya','Hanya tersimpan di HP ini')+wrap(
+  return header('Rapor Saya','Hanya tersimpan di HP ini')+adeganRak('rapor')+wrap(
     '<div class="grid2">'+
       '<div class="stat"><b>'+st.benar+'/'+st.dijawab+'</b><span>Soal latihan benar</span></div>'+
       '<div class="stat"><b>'+akur+'%</b><span>Akurasi</span></div>'+
@@ -2313,6 +2419,7 @@ function render(){
   html += fabAI();
   app.innerHTML = html;
   document.body.classList.toggle('no-anim', !S.anim);
+  document.body.classList.toggle('toko', !!app.querySelector('.adegan'));   // suasana supermarket hanya di layar menu
   document.body.classList.toggle('ada-fab', !!app.querySelector('.fab'));
   var kunci = kunciLayar();
   if(kunci!==S.kunci){ S.kunci = kunci; var w = app.querySelector('.wrap'); if(w) w.classList.add('masuk'); }
